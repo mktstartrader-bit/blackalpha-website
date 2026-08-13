@@ -51,12 +51,6 @@ def main() -> int:
     html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>',
                   f"<style>\n{face}\n</style>", html)
 
-    # GSAP drives the scroll choreography; the artifact CSP blocks any CDN
-    for js in ("gsap.min.js", "ScrollTrigger.min.js"):
-        code = (ROOT / "assets" / "js" / js).read_text(encoding="utf-8")
-        html = html.replace(f'<script src="assets/js/{js}"></script>',
-                            f"<script>{code}</script>")
-
     imgs = sorted(set(re.findall(r'src="(assets/img/[^"]+)"', html)))
     for rel in imgs:
         html = html.replace(f'src="{rel}"',
@@ -84,7 +78,7 @@ def main() -> int:
 
     OUT.write_text(html, encoding="utf-8")
     print(f"wrote {OUT.name}  {len(html.encode())/1024/1024:.2f} MB  "
-          f"({len(imgs)} images + 2 fonts + GSAP inlined)")
+          f"({len(imgs)} images + 2 fonts inlined)")
     return 0
 
 

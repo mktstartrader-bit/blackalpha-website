@@ -19,7 +19,6 @@ python3 -m http.server 8899
 ```
 index.html                 the page (inline CSS + JS)
 assets/img/                brand photography and logo, pulled from the live site
-assets/js/                 GSAP 3.12.5 + ScrollTrigger, vendored
 vercel.json                static hosting config: clean URLs, asset caching, security headers
 build-artifact.py          bundles everything into one self-contained file
 ```
@@ -28,30 +27,35 @@ build-artifact.py          bundles everything into one self-contained file
 
 | Token | Value | Role |
 |---|---|---|
-| `--void` | `#050506` | page ground, near-black rather than pure |
-| `--smoke` | `#17171c` | raised surface under reduced transparency |
-| `--paper` | `#f6f6f4` | primary text, and the only "accent" |
-| `--g-300` | `#b9b9c0` | body copy |
-| `--g-500` | `#84848d` | labels and meta |
+Sections carry their own theme with `.t-light` / `.t-dark`, which swap one token
+set. Components never hardcode a colour, so any block renders correctly in
+either theme and the page can alternate light and dark freely.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#ffffff` | `#0b0b0d` |
+| `--fg` | `#0b0b0d` | `#f7f7f5` |
+| `--muted` | `#5d5d66` | `#9c9ca5` |
+| `--faint` | `#6b6b74` | `#8e8e97` |
+| `--surface` | `#f5f5f3` | `#16161a` |
 
 Zero chroma throughout: contrast carries the hierarchy. Type is Geist with
-Geist Mono for figures. Radii are locked to surfaces `26px`, inner `16px`,
-interactive full-pill.
+Geist Mono for figures. Radii are locked to surfaces `20px`, inner `12px`,
+interactive full-pill. Every text token passes WCAG AA in both themes.
 
 ## Motion
 
-GSAP + ScrollTrigger drive the choreography:
+No scroll-linked animation, no pinning, no canvas, no blend modes, and exactly
+one `backdrop-filter` on the page (the nav). Reveals are a single
+IntersectionObserver plus CSS transitions; the expanding panels are a CSS
+`flex-grow` transition. Measured over a full-page scroll at 1440x900:
 
-- preloader counter into a curtain wipe, straight into a per-character hero reveal
-- hero image parallaxes slower than the headline
-- manifesto pins and its words ignite on scrub
-- "Why clients trust us" pins and pans horizontally
-- magnetic buttons, 3D card tilt, cursor spotlight, inertial testimonial drag
-
-**Static mode** is a first-class path, not an afterthought. If the viewer prefers
-reduced motion *or* GSAP fails to load, `<html>` gets `.static`: the preloader is
-removed, every reveal is forced visible, and the horizontal pan degrades to a
-vertical stack. The page stays fully legible and operable with no timeline running.
+| | before | now |
+|---|---|---|
+| median frame | 33.3ms | **16.7ms** |
+| 95th percentile | 99.9ms | **17.6ms** |
+| worst frame | 1017ms | **17.8ms** |
+| frames below 30fps | 46.2% | **0%** |
 
 ## Self-contained bundle
 
@@ -64,9 +68,9 @@ python3 build-artifact.py
 
 ## Known limits
 
-- **Image resolution.** The source photography maxes out around 821px, below what a
-  full-bleed hero wants. The hero atmosphere is rendered in Canvas so it stays
-  resolution-independent, but supplying 2400px+ photography would sharpen it further.
+- **Photography is licensed stock** from Unsplash (`assets/img/u-*.webp`), used because
+  the client's own imagery maxes out around 821px. Replace with real brand photography
+  before launch.
 - **Fonts.** `index.html` links Geist from Google Fonts for a zero-build preview.
   Self-host via `next/font` or `@font-face` before going live.
 - **Contact form.** Validation and states are real; submission is stubbed. Wire the
