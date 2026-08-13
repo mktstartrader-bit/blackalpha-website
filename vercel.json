@@ -4,9 +4,17 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "comment": "CSS and JS keep stable filenames, so they must never be cached as immutable: a deploy would leave returning visitors on last year's stylesheet. Revalidate on every request instead, which costs a cheap 304.",
+      "source": "/assets/(css|js)/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "comment": "Images are content-stable in practice. A week of freshness with background revalidation keeps them fast without stranding a replaced photograph for a year.",
+      "source": "/assets/img/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
       ]
     },
     {
