@@ -63,6 +63,116 @@ panels.forEach(p => {
 if (matchMedia("(pointer:fine)").matches && !REDUCE)
   panels.forEach(p => p.addEventListener("pointerenter", () => open(p)));
 
+/* AI section: a live node graph that reacts to the cursor.
+   rAF only runs while the section is on screen, so it costs nothing on the
+   rest of the page. Skipped entirely under reduced motion. */
+const aiCv = $("#aiCanvas");
+if (aiCv && !REDUCE){
+  const ctx = aiCv.getContext("2d", { alpha: true });
+  const sec = aiCv.closest(".ai");
+  const LINK = 148, PULL = 190;
+  let w = 0, h = 0, dpr = 1, nodes = [], raf = 0, live = false;
+  const mouse = { x: -9999, y: -9999 };
+
+  const size = () => {
+    const r = sec.getBoundingClientRect();
+    dpr = 1;   // diffuse graph: a retina buffer costs 4x fill for no visible gain
+    w = aiCv.width  = Math.max(1, Math.round(r.width  * dpr));
+    h = aiCv.height = Math.max(1, Math.round(r.height * dpr));
+    const count = Math.min(40, Math.max(16, Math.round(r.width / 34)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .16 * dpr, vy: (Math.random() - .5) * .16 * dpr,
+      r: (Math.random() * 1.5 + 1) * dpr
+    }));
+  };
+
+  let lastPaint = 0;
+  const STEP = 1000 / 30;
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame);
+    if (now - lastPaint < STEP) return;   // 30fps is plenty for a slow drift
+    lastPaint = now;
+    ctx.clearRect(0, 0, w, h);
+    const link = LINK * dpr, pull = PULL * dpr;
+
+    for (const n of nodes){
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    }
+    // edges between nearby nodes, faded by distance
+    for (let i = 0; i < nodes.length; i++){
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++){
+        const b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d2 = dx*dx + dy*dy;
+        if (d2 > link*link) continue;
+        const t = 1 - Math.sqrt(d2) / link;
+        ctx.strokeStyle = `rgba(255,255,255,${(t * .26).toFixed(3)})`;
+        ctx.lineWidth = dpr * .7;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    // the cursor becomes a node too, so the graph answers the pointer
+    for (const n of nodes){
+      const dx = n.x - mouse.x, dy = n.y - mouse.y;
+      const d = Math.hypot(dx, dy);
+      const near = d < pull ? 1 - d / pull : 0;
+      if (near > 0){
+        ctx.strokeStyle = `rgba(255,255,255,${(near * .34).toFixed(3)})`;
+        ctx.lineWidth = dpr * .8;
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(255,255,255,${(.45 + near * .55).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + near * .8), 0, 6.2832); ctx.fill();
+    }
+  };
+
+  const start = () => { if (!live){ live = true; raf = requestAnimationFrame(frame); } };
+  const stop  = () => { if (live){ live = false; cancelAnimationFrame(raf); } };
+
+  let sized = 0;
+  const sizeIfChanged = () => {
+    const r = sec.getBoundingClientRect();
+    const key = Math.round(r.width) * 1e5 + Math.round(r.height);
+    if (key !== sized){ sized = key; size(); }
+  };
+  size();
+  addEventListener("resize", sizeIfChanged, { passive: true });
+  new IntersectionObserver(([e]) => {
+    sec.classList.toggle("paused", !e.isIntersecting);
+    if (e.isIntersecting){ sizeIfChanged(); start(); } else stop();
+  }, { threshold: 0 }).observe(sec);
+  document.addEventListener("visibilitychange", () => { document.hidden ? stop() : (sec.classList.contains("paused") || start()); });
+
+  if (matchMedia("(pointer:fine)").matches){
+    sec.addEventListener("pointermove", (ev) => {
+      const r = aiCv.getBoundingClientRect();
+      mouse.x = (ev.clientX - r.left) * dpr;
+      mouse.y = (ev.clientY - r.top)  * dpr;
+    });
+    sec.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  }
+}
+
+/* cursor spotlight on the AI cards */
+if (matchMedia("(pointer:fine)").matches && !REDUCE){
+  let pending = 0;
+  $$("[data-spot]").forEach(card => {
+    card.addEventListener("pointermove", (ev) => {
+      if (pending) return;
+      pending = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((ev.clientX - r.left) / r.width) * 100}%`);
+        card.style.setProperty("--my", `${((ev.clientY - r.top) / r.height) * 100}%`);
+        pending = 0;
+      });
+    });
+  });
+}
+
 /* mobile sheet */
 const burger = $("#burger"), sheet = $("#sheet");
 if (burger && sheet){

@@ -531,3 +531,60 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .cta{display:grid; justify-items:center; text-align:center; gap:20px}
 .cta h2{max-width:18ch}
 .cta p{max-width:52ch}
+
+/* ==========================================================================
+   AI DEVELOPMENT - featured section
+   A live node graph sits behind the content and reacts to the cursor. It is
+   driven by rAF, so it starts only while the section is on screen and stops
+   the moment it leaves. Cards use a solid translucent fill rather than
+   backdrop-filter, which reads the same over the dark canvas for no
+   compositing cost.
+   ========================================================================== */
+.ai{position:relative; overflow:hidden; background:#08080b}
+.ai__canvas{position:absolute; inset:0; z-index:0; width:100%; height:100%; display:block;
+  will-change:transform; contain:strict}
+.ai::after{content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(125% 95% at 22% 18%, transparent 34%, rgba(8,8,11,.7) 100%)}
+.ai__in{position:relative; z-index:1}
+
+.ai__head{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(28px,4vw,64px); align-items:end}
+.ai__head h2{margin:16px 0 0}
+.ai__lede{color:rgba(247,247,245,.78)}
+@media(max-width:900px){.ai__head{grid-template-columns:1fr; gap:22px; align-items:start}}
+
+/* live signal readout, tying the graph to the claim */
+.ai__meter{display:flex; align-items:center; gap:12px; margin-top:22px;
+  font-family:"Geist Mono",monospace; font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(247,247,245,.6)}
+.ai__dot{width:7px; height:7px; border-radius:50%; background:#f7f7f5; flex:none;
+  animation:pulse 2.4s ease-in-out infinite}
+.ai.paused .ai__dot{animation-play-state:paused}
+@keyframes pulse{0%,100%{opacity:.28; transform:scale(.8)} 50%{opacity:1; transform:scale(1.25)}}
+
+.ai__grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:clamp(40px,5vw,64px)}
+.ai__card{
+  position:relative; overflow:hidden; border-radius:var(--r-lg); padding:24px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  display:grid; gap:10px; align-content:start;
+  transition:transform .4s var(--e), border-color .4s var(--e), background .4s var(--e);
+}
+.ai__card::before{ /* cursor spotlight, positioned from JS custom properties */
+  content:""; position:absolute; inset:0; z-index:0; opacity:0; pointer-events:none;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.14), transparent 62%);
+  transition:opacity .4s var(--e)}
+.ai__card:hover::before{opacity:1}
+.ai__card:hover{transform:translateY(-4px); border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.08)}
+.ai__card > *{position:relative; z-index:1}
+.ai__card b{font-size:1rem; font-weight:550; letter-spacing:-.018em; color:#f7f7f5}
+.ai__card span{font-size:.86rem; line-height:1.6; color:rgba(247,247,245,.7)}
+.ai__card i{font-style:normal; font-family:"Geist Mono",monospace; font-size:.66rem;
+  letter-spacing:.18em; color:rgba(247,247,245,.42)}
+@media(max-width:1000px){.ai__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ai__grid{grid-template-columns:1fr}}
+
+.ai__acts{display:flex; gap:12px; flex-wrap:wrap; margin-top:clamp(32px,4vw,48px)}
+.ai .btn--ghost{color:#f7f7f5; border-color:rgba(255,255,255,.28)}
+.ai .btn--ghost:hover{background:#f7f7f5; color:#0b0b0d}
+
+@media (prefers-reduced-motion:reduce){ .ai__dot{animation:none; opacity:.8} }
