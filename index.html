@@ -7,6 +7,9 @@
 <meta name="description" content="We turn market challenges into business victories with customized consulting across management, HR, branding, finance, and incorporation from research to execution.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0d'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%B1%3C/text%3E%3C/svg%3E">
 
+<link rel="preload" as="image" href="assets/img/u-towers-1400.webp"
+      imagesrcset="assets/img/u-towers-800.webp 800w, assets/img/u-towers-1400.webp 1400w, assets/img/u-towers.webp 2000w"
+      imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Production note: self-host via next/font or @font-face. <link> is used here for a zero-build preview. -->
@@ -57,6 +60,9 @@ button,input,select,textarea{font:inherit; color:inherit}
 h1,h2,h3,h4,p,figure,blockquote{margin:0}
 :focus-visible{outline:2px solid currentColor; outline-offset:3px; border-radius:4px}
 
+.skip{position:absolute; left:-9999px; top:0; z-index:200; padding:.8rem 1.2rem;
+  background:#0b0b0d; color:#fff; border-radius:0 0 8px 0; font-size:.9rem}
+.skip:focus{left:0}
 .sec{background:var(--bg); color:var(--fg); position:relative}
 /* below-fold sections skip layout work until they approach the viewport */
 .sec--defer{content-visibility:auto; contain-intrinsic-size:auto 900px}
@@ -134,32 +140,90 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .nav.on-dark .btn--ghost span{color:currentColor}
 .nav .btn--ghost:hover{opacity:1}
 
-/* ---------- HERO : corporate split ---------- */
-.hero{padding-top:calc(var(--nav-h) + clamp(34px,6vw,76px)); padding-bottom:clamp(48px,7vw,92px)}
-.hero__grid{display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(32px,5vw,72px); align-items:center}
-.hero h1{margin:20px 0 22px}
-.hero__lede{max-width:44ch}
-.hero__acts{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap}
-.hero__proof{display:flex; gap:clamp(20px,3vw,44px); margin-top:clamp(38px,5vw,56px);
-  padding-top:26px; border-top:1px solid var(--line); flex-wrap:wrap}
-.hero__proof div{min-width:96px}
-.hero__proof b{display:block; font-size:1.5rem; font-weight:550; letter-spacing:-.035em; line-height:1.1; margin-bottom:3px}
-.hero__proof span{font-size:.78rem; color:var(--muted); line-height:1.4; display:block}
-.hero__media{position:relative; border-radius:var(--r-lg); overflow:hidden; aspect-ratio:5/6; background:var(--surface-2)}
-.hero__media img{width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.05)}
-.hero__badge{
-  position:absolute; left:20px; right:20px; bottom:20px; border-radius:var(--r-md);
-  background:rgba(255,255,255,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  color:#0b0b0d; padding:16px 18px; display:flex; align-items:center; gap:14px;
-  box-shadow:0 12px 30px rgba(11,11,13,.16);
+/* ---------- HERO : dark, animated, glass overlays ----------
+   Glass is confined to this one section and the drift animation pauses the
+   moment the hero leaves the viewport, so neither cost is paid while
+   scrolling the rest of the page. */
+.hero{position:relative; min-height:100dvh; display:flex; flex-direction:column;
+  justify-content:space-between; overflow:hidden;
+  padding-top:calc(var(--nav-h) + clamp(30px,5vw,58px)); padding-bottom:clamp(26px,3.5vw,44px)}
+.hero__bg{position:absolute; inset:0; z-index:0; overflow:hidden; background:#07070a}
+.hero__bg > img{width:100%; height:100%; object-fit:cover; object-position:50% 45%;
+  filter:grayscale(1) contrast(1.16) brightness(.44)}
+.hero__bg::after{content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(7,7,10,.78) 0%, rgba(7,7,10,.3) 34%, rgba(7,7,10,.82) 88%, #07070a 100%),
+    linear-gradient(90deg, rgba(7,7,10,.86), rgba(7,7,10,.25) 62%, transparent)}
+
+/* drifting light. transform-only keyframes, so the blurred layer is
+   rasterised once and merely moved by the compositor. */
+.aurora{position:absolute; inset:-25%; z-index:0; pointer-events:none; contain:strict}
+.aurora i{position:absolute; display:block; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.20), rgba(255,255,255,.05) 45%, transparent 70%);
+  filter:blur(60px); will-change:transform}
+.aurora i:nth-child(1){width:46vw; height:46vw; left:4%;  top:6%;  animation:drift1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:38vw; height:38vw; left:52%; top:32%; animation:drift2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:30vw; height:30vw; left:26%; top:56%; animation:drift3 22s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}      to{transform:translate3d(9vw,6vh,0) scale(1.18)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}    to{transform:translate3d(-11vw,-7vh,0) scale(.92)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}    to{transform:translate3d(7vw,-9vh,0) scale(1.2)}}
+.hero.paused .aurora i{animation-play-state:paused}
+
+.hero__in{position:relative; z-index:1; width:100%}
+.hero__top{max-width:min(58ch,100%)}
+.hero h1{margin:18px 0 20px}
+.hero h1 .thin{color:rgba(247,247,245,.5)}
+.hero__lede{max-width:46ch; color:rgba(247,247,245,.8)}
+.hero__acts{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap}
+
+/* glass surface, used only inside the hero */
+.g{
+  background:linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.055));
+  backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 14px 40px rgba(0,0,0,.4);
 }
-.hero__badge b{font-size:1.4rem; font-weight:600; letter-spacing:-.035em; line-height:1}
-.hero__badge p{font-size:.78rem; color:#5d5d66; line-height:1.35}
-.hero__badge .bar{width:1px; align-self:stretch; background:rgba(11,11,13,.14)}
+@media (prefers-reduced-transparency:reduce){
+  .g{background:rgba(22,22,26,.96); backdrop-filter:none; -webkit-backdrop-filter:none}
+}
+.btn--glass{background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,.26); color:#fff}
+.btn--glass:hover{background:#fff; color:#0b0b0d; border-color:transparent}
+
+.hero__foot{position:relative; z-index:1; display:flex; align-items:flex-end;
+  justify-content:space-between; gap:clamp(18px,3vw,40px); flex-wrap:wrap; margin-top:clamp(30px,5vw,56px)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; max-width:46ch}
+.chips li a{display:inline-block; padding:.5rem .95rem; border-radius:var(--r-pill);
+  background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  font-size:.8rem; color:rgba(255,255,255,.9); white-space:nowrap;
+  transition:background .3s var(--e), color .3s var(--e), transform .3s var(--e)}
+.chips li a:hover{background:#fff; color:#0b0b0d; transform:translateY(-2px)}
+
+.hcards{display:flex; gap:10px}
+.hcard{position:relative; border-radius:var(--r-md); padding:12px; width:min(230px,44vw);
+  display:flex; gap:12px; align-items:center; color:#fff;
+  transition:transform .35s var(--e), box-shadow .35s var(--e)}
+.hcard:hover{transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 22px 50px rgba(0,0,0,.5)}
+.hcard__n{position:absolute; top:-9px; left:12px; font-family:"Geist Mono",monospace;
+  font-size:.62rem; letter-spacing:.16em; color:rgba(255,255,255,.72);
+  background:rgba(11,11,13,.72); padding:2px 7px; border-radius:var(--r-pill)}
+.hcard img{width:52px; height:52px; border-radius:8px; object-fit:cover; flex:none; filter:grayscale(1) contrast(1.1)}
+.hcard b{display:block; font-size:.85rem; font-weight:550; letter-spacing:-.015em; line-height:1.25}
+.hcard span{display:block; font-size:.72rem; color:rgba(255,255,255,.68); line-height:1.35; margin-top:2px}
+
 @media(max-width:900px){
-  .hero__grid{grid-template-columns:1fr; gap:34px}
-  .hero__media{aspect-ratio:4/3; order:-1}
+  .hero{min-height:auto; padding-bottom:clamp(30px,6vw,44px)}
+  .hero__foot{flex-direction:column; align-items:stretch; gap:20px}
+  .hcards{width:100%}
+  .hcard{flex:1 1 0; width:auto}
 }
+@media(max-width:560px){
+  .hcards{flex-direction:column}
+  .hcard{width:100%}
+}
+@media (prefers-reduced-motion:reduce){ .aurora i{animation:none} }
 
 /* ---------- credential strip ---------- */
 .creds{border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
@@ -346,6 +410,19 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   padding-block:14px;border-bottom:1px solid rgba(11,11,13,.12)}
 .sheet .btn{margin-top:26px;justify-content:center;background:#0b0b0d;color:#fff;border:0}
 
+/* touch targets: platform minimum is 44px. Applied on small viewports and on
+   any coarse pointer, so touch laptops and tablets are covered too, while the
+   desktop layout keeps its tighter rhythm. */
+@media (max-width:1000px), (pointer:coarse){
+  .btn{min-height:44px}
+  .burger{width:44px; height:44px}
+  .chips li a{padding-block:.72rem}
+  .nav__link{padding-block:.72rem}
+  .nav__logo{display:flex; align-items:center; min-height:44px}
+  .foot a, .sheet a, .facts a, .mail{display:inline-flex; align-items:center; min-height:44px}
+  .rbtn, .cell__arrow{min-width:44px; min-height:44px}
+}
+
 /* ---------- reveal ---------- */
 .rv{opacity:0; transform:translateY(18px);
   transition:opacity .7s var(--e), transform .7s var(--e); transition-delay:var(--d,0ms)}
@@ -362,6 +439,8 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M64 192 192 64M88 64h104v104"/></symbol>
 </svg>
+
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="shell nav__in">
@@ -387,32 +466,50 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 </div>
 
 <main>
-<!-- ===== HERO : light ===== -->
-<section class="sec t-light hero" id="top">
-  <div class="shell hero__grid">
-    <div>
+<!-- ===== HERO : dark, animated, glass ===== -->
+<section class="sec t-dark hero" id="top">
+  <div class="hero__bg">
+    <img src="assets/img/u-towers-1400.webp"
+         srcset="assets/img/u-towers-800.webp 800w, assets/img/u-towers-1400.webp 1400w, assets/img/u-towers.webp 2000w"
+         sizes="100vw" width="2000" height="1333" fetchpriority="high" decoding="async"
+         alt="Corporate towers viewed from street level against an open sky">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="shell hero__in">
+    <div class="hero__top">
       <span class="label rv">Business and growth consultancy</span>
-      <h1 class="h1 rv" style="--d:60ms">From challenge<br>to growth.</h1>
+      <h1 class="h1 rv" style="--d:60ms">From challenge <span class="thin">to growth.</span></h1>
       <p class="lede hero__lede rv" style="--d:120ms">Advisory across management, finance, branding, people and incorporation for founders building in Dubai and the GCC.</p>
       <div class="hero__acts rv" style="--d:180ms">
         <a class="btn" href="#contact">Get Started<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#services">See services</a>
-      </div>
-      <div class="hero__proof rv" style="--d:240ms">
-        <div><b class="mono">07</b><span>Advisory practices</span></div>
-        <div><b>Dubai</b><span>UAE, GCC, international</span></div>
-        <div><b>SMEs</b><span>and family businesses</span></div>
+        <a class="btn btn--glass" href="#services">See services</a>
       </div>
     </div>
-    <figure class="hero__media rv" style="--d:100ms">
-      <img src="assets/img/u-towers.webp" width="2000" height="1333" fetchpriority="high"
-           alt="Corporate towers viewed from street level against an open sky">
-      <figcaption class="hero__badge">
-        <div><b>Research</b><p>to execution</p></div>
-        <span class="bar"></span>
-        <p>We stay on the work until it lands, not just until the deck is delivered.</p>
-      </figcaption>
-    </figure>
+  </div>
+
+  <div class="shell hero__foot">
+    <ul class="chips rv" style="--d:240ms">
+      <li><a href="#services">Management Consulting</a></li>
+      <li><a href="#services">Financial Advisory</a></li>
+      <li><a href="#services">AI Development</a></li>
+      <li><a href="#services">Company Incorporation</a></li>
+      <li><a href="#services">HR Consulting</a></li>
+      <li><a href="#services">Brand Strategy</a></li>
+      <li><a href="#services">Business Development</a></li>
+    </ul>
+    <div class="hcards rv" style="--d:300ms">
+      <article class="hcard g">
+        <span class="hcard__n">01</span>
+        <img src="assets/img/u-advisory.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+        <span><b>Seven practices</b><span>One team, research to execution</span></span>
+      </article>
+      <article class="hcard g">
+        <span class="hcard__n">02</span>
+        <img src="assets/img/u-dubai-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
+        <span><b>Dubai based</b><span>UAE, GCC and international</span></span>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -547,7 +644,9 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 
 <!-- ===== REGIONAL BAND : dark ===== -->
 <section class="sec t-dark band sec--defer">
-  <span class="band__fig"><img src="assets/img/u-dubai.webp" width="2000" height="1333" loading="lazy" alt="Dubai skyline at dusk"></span>
+  <span class="band__fig"><img src="assets/img/u-dubai-1400.webp"
+      srcset="assets/img/u-dubai-800.webp 800w, assets/img/u-dubai-1400.webp 1400w, assets/img/u-dubai.webp 2000w"
+      sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Dubai skyline at dusk"></span>
   <div class="shell band__in">
     <span class="label rv">Where we work</span>
     <h2 class="h2 rv" style="--d:60ms; max-width:16ch; margin-top:16px">Built for the way business runs here.</h2>
@@ -660,6 +759,11 @@ if (!REDUCE){
 } else {
   $$(".rv").forEach(el => el.classList.add("in"));
 }
+
+/* aurora costs nothing once the hero is out of view */
+const hero = document.querySelector(".hero");
+if (hero) new IntersectionObserver(([e]) => hero.classList.toggle("paused", !e.isIntersecting))
+  .observe(hero);
 
 /* nav: condensed state and light/dark inversion, both observer driven */
 const nav = $("#nav");

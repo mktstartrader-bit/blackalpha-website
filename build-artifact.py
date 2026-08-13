@@ -51,6 +51,12 @@ def main() -> int:
     html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>',
                   f"<style>\n{face}\n</style>", html)
 
+    # Responsive selection is meaningless once every candidate is one inlined
+    # data URI, and these attributes would otherwise point at paths that do not
+    # exist on the artifact host. Strip them; the real site keeps them.
+    html = re.sub(r'\s*(?:srcset|imagesrcset|imagesizes|sizes)="[^"]*"', "", html)
+    html = re.sub(r'<link rel="preload"[^>]*>\s*', "", html)
+
     imgs = sorted(set(re.findall(r'src="(assets/img/[^"]+)"', html)))
     for rel in imgs:
         html = html.replace(f'src="{rel}"',

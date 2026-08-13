@@ -57,6 +57,18 @@ IntersectionObserver plus CSS transitions; the expanding panels are a CSS
 | worst frame | 1017ms | **17.8ms** |
 | frames below 30fps | 46.2% | **0%** |
 
+The hero is the one place glass and animation are used. Its drifting light
+layers animate `transform` only and are paused by an IntersectionObserver the
+moment the hero leaves the viewport, and `backdrop-filter` is limited to three
+elements page-wide (the nav and two hero cards). Hero chips use a solid
+translucent fill instead, which reads the same at that size for no compositing
+cost.
+
+Images are served responsively (`srcset` / `sizes`); a 390px viewport pulls a
+60KB hero instead of the 475KB original, and the chosen candidate is
+preloaded to protect LCP. Touch targets meet the 44px minimum on small
+viewports and coarse pointers.
+
 ## Self-contained bundle
 
 `build-artifact.py` inlines the fonts, images, and GSAP as data URIs and strips the
