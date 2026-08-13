@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Alpha | Business &amp; Growth Consultancy</title>
+<meta name="description" content="We turn market challenges into business victories with customized consulting across management, HR, branding, finance, and incorporation from research to execution.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='700' fill='%23f4f4f2' text-anchor='middle'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Production note: self-host via next/font or @font-face. <link> is used here for a zero-build preview. -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   BLACK ALPHA - cinematic monochrome
+   Ground: obsidian #050506 -> smoke. Light is the only accent.
+   Glass: 3 layers (tint + specular sweep + inner rim). Never a bare blur.
+   Radius: surfaces 26 / inner 16 / interactive full-pill.
+   One visual world, dark throughout. Every ground painted explicitly.
+   ========================================================================== */
+:root{
+  --void:#050506;
+  --ink-2:#111114;
+  --smoke:#17171c;
+  --paper:#f6f6f4;
+  --g-100:#e6e6e8;
+  --g-300:#b9b9c0;
+  --g-500:#84848d;
+  --g-700:#4a4a52;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.18);
+
+  --r-lg:26px; --r-md:16px; --r-pill:999px;
+  --e:cubic-bezier(.16,1,.3,1);
+  --shell:1440px;
+  --nav-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--void); color:var(--paper);
+  font-family:"Geist",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button,input,select,textarea{font:inherit; color:inherit}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+:focus-visible{outline:2px solid var(--paper); outline-offset:4px; border-radius:6px}
+::selection{background:var(--paper); color:var(--void)}
+
+.shell{width:100%; max-width:var(--shell); margin-inline:auto; padding-inline:32px}
+@media(max-width:860px){.shell{padding-inline:20px}}
+.pad{padding-block:clamp(96px,13vw,200px)}
+section{position:relative}
+
+/* ---------- type ---------- */
+.display{
+  font-weight:600; letter-spacing:-.05em; line-height:.88;
+  font-size:clamp(3.4rem,12.5vw,13rem);
+}
+.h2{font-weight:600; letter-spacing:-.042em; line-height:.98; font-size:clamp(2.3rem,6vw,5rem); text-wrap:balance}
+.h3{font-weight:550; letter-spacing:-.028em; line-height:1.1; font-size:clamp(1.2rem,1.85vw,1.65rem)}
+.lede{font-size:clamp(1rem,1.3vw,1.18rem); color:var(--g-300); line-height:1.62; max-width:54ch}
+.small{font-size:.85rem; color:var(--g-500); line-height:1.6}
+.mono{font-family:"Geist Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+.label{
+  font-family:"Geist Mono",monospace; font-size:.68rem; font-weight:400;
+  text-transform:uppercase; letter-spacing:.22em; color:var(--g-500);
+}
+.thin{font-weight:200; color:var(--g-300)}
+
+/* ---------- glass: tint + specular + rim ---------- */
+.glass{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,255,255,.085),rgba(255,255,255,.022) 46%,rgba(255,255,255,.05));
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    0 30px 80px rgba(0,0,0,.6);
+}
+.glass::before{ /* specular sweep, light source top-left */
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(130% 90% at 10% -10%, rgba(255,255,255,.20), transparent 58%);
+}
+.glass > *{position:relative; z-index:1}
+@media (prefers-reduced-transparency:reduce){
+  .glass{background:var(--smoke); backdrop-filter:none; -webkit-backdrop-filter:none}
+}
+
+/* ---------- preloader ---------- */
+.pre{position:fixed; inset:0; z-index:200; background:var(--void); display:grid; place-items:center}
+.pre__in{display:grid; justify-items:center; gap:26px; width:min(320px,72vw)}
+.pre__logo svg{height:26px; width:auto; color:var(--paper); opacity:.92}
+.pre__bar{width:100%; height:1px; background:rgba(255,255,255,.14); overflow:hidden}
+.pre__fill{display:block; height:100%; width:0%; background:var(--paper)}
+.pre__n{font-family:"Geist Mono",monospace; font-size:.72rem; letter-spacing:.2em; color:var(--g-500)}
+.pre__curtain{position:fixed; inset:0; z-index:199; background:var(--void); transform-origin:top}
+
+/* ---------- ambient layers ---------- */
+#atmos{position:fixed; inset:0; z-index:0; pointer-events:none}
+.vignette{position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%, transparent 42%, rgba(0,0,0,.55) 100%)}
+.grain{position:fixed; inset:0; z-index:98; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cursor{
+  position:fixed; top:0; left:0; z-index:97; pointer-events:none;
+  width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.5);
+  transform:translate(-50%,-50%); opacity:0; mix-blend-mode:difference;
+  transition:width .35s var(--e), height .35s var(--e), background .35s var(--e), border-color .35s var(--e), opacity .3s;
+}
+.cursor.on{opacity:1}
+.cursor.grow{width:62px; height:62px; background:rgba(255,255,255,.9); border-color:transparent}
+.progress{position:fixed; top:0; left:0; height:2px; width:100%; transform:scaleX(0); transform-origin:left;
+  background:var(--paper); z-index:99; opacity:.85}
+main,footer{position:relative; z-index:2}
+
+/* ---------- nav ---------- */
+.nav{position:fixed; inset:0 0 auto 0; z-index:90; padding-top:18px; transition:padding .5s var(--e)}
+.nav__bar{
+  display:flex; align-items:center; gap:28px; height:58px; padding:0 10px 0 22px;
+  border-radius:var(--r-pill); background:transparent; border:1px solid transparent;
+  transition:background .5s var(--e), border-color .5s var(--e), box-shadow .5s var(--e);
+}
+.nav.stuck{padding-top:10px}
+.nav.stuck .nav__bar{
+  background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  backdrop-filter:blur(26px) saturate(180%); -webkit-backdrop-filter:blur(26px) saturate(180%);
+  border-color:rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 18px 50px rgba(0,0,0,.5);
+}
+.nav__logo svg{height:20px; width:auto; color:var(--paper); display:block}
+.nav__links{display:flex; gap:2px; margin-inline:auto}
+/* label rolls to an identical copy on hover; the mask is exactly one line tall
+   so the duplicate can never peek out below the link's padding */
+.nav__link{position:relative; padding:.5rem .95rem; border-radius:var(--r-pill); font-size:.875rem; color:var(--g-300)}
+.nav__link span{display:block; height:1.35em; overflow:hidden}
+.nav__link span i{display:block; font-style:normal; line-height:1.35em; transition:transform .5s var(--e)}
+.nav__link span i::after{content:attr(data-t); display:block; line-height:1.35em; color:var(--paper)}
+.nav__link:hover span i{transform:translateY(-1.35em)}
+.nav__cta{display:flex; align-items:center; gap:10px}
+.burger{display:none; width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;cursor:pointer; align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--paper);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--paper);transition:transform .4s var(--e),top .4s var(--e)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before,.burger[aria-expanded="true"] span::after{top:0}
+.burger[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+@media(max-width:1000px){.nav__links{display:none}.burger{display:flex}.nav__cta .btn--ghost{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{
+  position:relative; display:inline-flex; align-items:center; gap:.65rem;
+  padding:.92rem 1.7rem; border-radius:var(--r-pill); border:1px solid transparent;
+  background:var(--paper); color:var(--void);
+  font-size:.9rem; font-weight:500; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
+  isolation:isolate; overflow:hidden; will-change:transform;
+}
+.btn__t{position:relative; z-index:2; display:block}
+.btn::before{
+  content:""; position:absolute; inset:0; z-index:1; border-radius:inherit;
+  background:var(--g-100); transform:scale(0); transform-origin:var(--ox,50%) var(--oy,50%);
+  transition:transform .55s var(--e);
+}
+.btn:hover::before{transform:scale(2.4)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px;flex:none;position:relative;z-index:2;transition:transform .5s var(--e)}
+.btn:hover svg{transform:translate(4px,-4px)}
+.btn--ghost{background:transparent; color:var(--paper); border-color:var(--line-2)}
+.btn--ghost::before{background:var(--paper)}
+.btn--ghost:hover{color:var(--void)}
+.btn--lg{padding:1.1rem 2.1rem; font-size:.95rem}
+
+/* ---------- HERO : full-bleed ---------- */
+.hero{min-height:100dvh; display:flex; align-items:flex-end; padding-bottom:clamp(38px,5vh,64px); overflow:hidden}
+.hero__bg{position:absolute; inset:0; z-index:-2; overflow:hidden}
+.hero__bg img{
+  width:100%; height:118%; object-fit:cover; object-position:50% 42%;
+  filter:grayscale(1) contrast(1.18) brightness(.88); will-change:transform;
+}
+.hero__bg::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,5,6,.72) 0%, rgba(5,5,6,.12) 30%, rgba(5,5,6,.5) 72%, var(--void) 100%),
+    linear-gradient(90deg, rgba(5,5,6,.9) 0%, rgba(5,5,6,.6) 36%, rgba(5,5,6,.16) 62%, transparent 80%);
+}
+.hero__in{width:100%; position:relative}
+.hero h1{margin-bottom:clamp(22px,3vh,36px)}
+.hero h1 .ln{display:block; overflow:hidden; padding-bottom:.055em}
+.hero h1 .ch{display:inline-block; transform:translateY(102%); will-change:transform}
+.hero__row{display:flex; align-items:flex-end; justify-content:space-between; gap:44px; flex-wrap:wrap}
+.hero__lede{max-width:40ch}
+.hero__acts{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
+.hero__hud{display:flex; gap:10px; flex-wrap:wrap}
+.hud{border-radius:var(--r-md); padding:16px 20px; min-width:148px}
+.hud b{display:block; font-size:1.75rem; font-weight:500; letter-spacing:-.04em; line-height:1; margin-bottom:5px}
+.hud .label{font-size:.62rem}
+@media(max-width:860px){
+  .hero{padding-top:calc(var(--nav-h) + 20px)}
+  .hero__row{flex-direction:column; align-items:flex-start; gap:28px}
+  .hero__hud{width:100%}
+  .hud{flex:1 1 40%; min-width:0}
+}
+
+/* ---------- marquee ---------- */
+.strip{border-block:1px solid var(--line); overflow:hidden; background:rgba(255,255,255,.015)}
+.strip__track{display:flex; width:max-content; will-change:transform}
+.strip__set{display:flex; align-items:center; flex:none}
+.strip__item{
+  display:inline-flex; align-items:center; gap:22px; padding:20px 30px;
+  font-size:clamp(.95rem,1.35vw,1.15rem); letter-spacing:-.02em; color:var(--g-300); white-space:nowrap;
+}
+.strip__item::after{content:""; width:5px;height:5px;border-radius:50%;background:var(--g-700)}
+
+/* ---------- manifesto ---------- */
+.manifesto{min-height:100dvh; display:grid; place-items:center}
+.manifesto__type{
+  font-size:clamp(1.55rem,4.1vw,3.5rem); font-weight:500; letter-spacing:-.04em; line-height:1.2;
+  max-width:20ch; text-align:center;
+}
+.manifesto__type .w{display:inline-block; color:rgba(246,246,244,.14)}
+.manifesto__type .w.on{color:var(--paper)}
+
+/* ---------- bento ---------- */
+.bento{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:clamp(44px,6vw,72px); perspective:1600px}
+.cell{
+  position:relative; overflow:hidden; isolation:isolate; border-radius:var(--r-lg);
+  padding:30px; min-height:230px; display:flex; flex-direction:column;
+  transform-style:preserve-3d; will-change:transform;
+  transition:box-shadow .55s var(--e), border-color .55s var(--e);
+}
+.cell__glow{
+  position:absolute; inset:-1px; z-index:0; opacity:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.16), transparent 65%);
+  transition:opacity .5s var(--e);
+}
+.cell:hover .cell__glow{opacity:1}
+.cell:hover{border-color:rgba(255,255,255,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 44px 100px rgba(0,0,0,.7)}
+.cell__top{display:flex; justify-content:flex-end; position:relative; z-index:1}
+.cell__arrow{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;flex:none; color:var(--paper);
+  transition:background .5s var(--e), color .5s var(--e), transform .5s var(--e), border-color .5s var(--e);
+}
+.cell:hover .cell__arrow{background:var(--paper); color:var(--void); transform:rotate(45deg); border-color:transparent}
+.cell__arrow svg{width:14px;height:14px}
+.cell__body{margin-top:auto; padding-top:30px; position:relative; z-index:1}
+.cell h3{margin-bottom:9px}
+.cell p{font-size:.9rem; line-height:1.62; color:var(--g-300); max-width:46ch}
+.cell--xl{grid-column:span 2; grid-row:span 2; min-height:476px}
+.cell--wide{grid-column:span 2}
+.cell__img{position:absolute; inset:0; z-index:0; overflow:hidden; border-radius:inherit}
+.cell__img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.55);
+  transform:scale(1.08); transition:transform 1.4s var(--e), filter 1.4s var(--e)}
+.cell:hover .cell__img img{transform:scale(1); filter:grayscale(1) contrast(1.2) brightness(.74)}
+.cell__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.25),rgba(5,5,6,.9))}
+.cell--solid{background:var(--paper); color:var(--void); border:1px solid transparent}
+.cell--solid p{color:#3a3a41}
+.cell--solid .cell__arrow{border-color:rgba(8,8,10,.2); color:var(--void)}
+.cell--solid:hover .cell__arrow{background:var(--void); color:var(--paper)}
+.cell--solid .cell__glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(8,8,10,.1), transparent 65%)}
+@media(max-width:1024px){.bento{grid-template-columns:repeat(2,1fr)}.cell--xl{grid-row:auto;min-height:340px}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.cell,.cell--xl,.cell--wide{grid-column:span 1;min-height:210px}}
+
+/* ---------- horizontal pan ---------- */
+.pan{overflow:hidden}
+.pan__track{display:flex; align-items:center; height:100dvh; width:max-content; gap:26px; padding-inline:clamp(20px,6vw,90px); will-change:transform}
+.pan__intro{width:min(46vw,540px); flex:none}
+.pan__card{
+  position:relative; width:min(78vw,440px); flex:none; border-radius:var(--r-lg); overflow:hidden;
+  min-height:min(60vh,520px); display:flex; flex-direction:column; justify-content:flex-end; padding:32px;
+}
+.pan__card .n{font-family:"Geist Mono",monospace;font-size:.7rem;letter-spacing:.2em;color:var(--g-500);margin-bottom:auto}
+.pan__card h3{font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.035em;line-height:1.06;margin-bottom:12px}
+.pan__card p{color:var(--g-300);font-size:.95rem;max-width:38ch}
+.pan__fig{position:absolute;inset:0;z-index:0}
+.pan__fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.42)}
+.pan__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.3),rgba(5,5,6,.92))}
+.pan__card > *:not(.pan__fig){position:relative;z-index:1}
+@media(max-width:860px){
+  .pan__track{height:auto;flex-direction:column;width:100%;gap:16px;padding-block:0}
+  .pan__intro{width:100%}
+  .pan__card{width:100%;min-height:340px}
+}
+
+/* ---------- parallax break ---------- */
+.break{height:clamp(420px,74vh,760px); overflow:hidden; display:grid; place-items:center}
+.break__fig{position:absolute; inset:-18% 0; z-index:0}
+.break__fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.44); will-change:transform}
+.break__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--void),rgba(5,5,6,.35) 30%,rgba(5,5,6,.4) 70%,var(--void))}
+.break__q{position:relative; z-index:1; font-size:clamp(1.5rem,3.6vw,3rem); font-weight:500;
+  letter-spacing:-.04em; line-height:1.16; text-align:center; max-width:19ch; text-wrap:balance}
+
+/* ---------- testimonials ---------- */
+.rail{display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding-block:8px 26px; margin-top:46px; scrollbar-width:none; cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing; scroll-snap-type:none}
+.quote{flex:0 0 min(420px,84vw); scroll-snap-align:start; border-radius:var(--r-lg); padding:34px; display:flex; flex-direction:column; gap:26px}
+.quote blockquote{font-size:1.1rem; line-height:1.52; letter-spacing:-.02em}
+.quote figcaption{margin-top:auto; display:flex; align-items:center; gap:13px}
+.quote .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.09);border:1px solid var(--line-2);font-family:"Geist Mono",monospace;font-size:.72rem}
+.quote b{display:block;font-size:.92rem;font-weight:550}
+.rnav{display:flex;gap:9px}
+.rbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--paper);cursor:pointer;display:grid;place-items:center;transition:background .4s var(--e),color .4s var(--e)}
+.rbtn:hover{background:var(--paper);color:var(--void)}
+.rbtn:active{transform:scale(.94)}
+.rbtn svg{width:16px;height:16px}
+
+/* ---------- contact ---------- */
+.contact{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(32px,5vw,80px); align-items:start}
+.form{border-radius:var(--r-lg); padding:clamp(26px,3.2vw,44px); display:grid; gap:20px}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.field{display:grid; gap:8px}
+.field label{font-size:.8rem; font-weight:500}
+.field .hint{font-size:.75rem; color:var(--g-500)}
+.field input,.field select,.field textarea{
+  width:100%; padding:.88rem 1rem; border-radius:var(--r-md);
+  background:rgba(255,255,255,.05); border:1px solid var(--line-2); color:var(--paper);
+  font-size:.92rem; transition:border-color .35s var(--e), background .35s var(--e);
+}
+.field textarea{resize:vertical; min-height:110px}
+.field input::placeholder,.field textarea::placeholder{color:var(--g-700)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--paper);background:rgba(255,255,255,.09)}
+.field select option{background:var(--ink-2);color:var(--paper)}
+.err{font-size:.76rem;color:var(--paper);font-weight:500;display:none}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--paper);border-width:1.5px}
+.field.bad .err{display:block}
+.field.bad label::after{content:" required";font-family:"Geist Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g-500)}
+.note{font-size:.76rem;color:var(--g-500)}
+.sent{display:none;border-radius:var(--r-md);padding:16px 18px;font-size:.9rem;background:rgba(255,255,255,.1);border:1px solid var(--line-2)}
+.sent.on{display:block}
+.reach{display:grid;gap:28px}
+.mail{font-size:clamp(1.1rem,2.2vw,1.7rem);font-weight:500;letter-spacing:-.035em;display:inline-flex;align-items:center;gap:11px;width:fit-content;border-bottom:1px solid var(--line);padding-bottom:7px;transition:border-color .45s var(--e),gap .45s var(--e)}
+.mail:hover{border-color:var(--paper);gap:18px}
+.facts{display:grid}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line);font-size:.9rem}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts span:last-child{color:var(--g-500)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line); padding-block:70px 32px; overflow:hidden}
+.foot__grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px}
+.foot h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--g-500);font-weight:400;margin-bottom:20px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.foot a{font-size:.9rem;color:var(--g-300);transition:color .3s var(--e)}
+.foot a:hover{color:var(--paper)}
+.foot__mark{margin-top:64px; opacity:.1}
+.foot__mark svg{width:100%;height:auto;color:var(--paper);display:block}
+.foot__bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--g-500)}
+@media(max-width:860px){.foot__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot__grid{grid-template-columns:1fr}}
+
+/* ---------- mobile sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:89;display:grid;align-content:center;gap:4px;padding:110px 24px 44px;
+  background:rgba(5,5,6,.9);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  opacity:0;visibility:hidden;transition:opacity .5s var(--e),visibility .5s}
+.sheet.on{opacity:1;visibility:visible}
+.sheet a{font-size:clamp(2.1rem,12vw,3.2rem);font-weight:600;letter-spacing:-.045em;line-height:1.18;
+  padding-block:12px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(22px);
+  transition:opacity .55s var(--e),transform .55s var(--e)}
+.sheet.on a{opacity:1;transform:none}
+.sheet.on a:nth-child(1){transition-delay:.05s}.sheet.on a:nth-child(2){transition-delay:.11s}
+.sheet.on a:nth-child(3){transition-delay:.17s}.sheet.on a:nth-child(4){transition-delay:.23s}
+.sheet .btn{margin-top:30px;justify-content:center;transition-delay:.29s}
+
+/* Static mode: reduced-motion, or GSAP unavailable. Everything must stay
+   legible and reachable with no timeline ever running. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+html.static .hero h1 .ch{transform:none!important}
+html.static .manifesto__type .w{color:var(--paper)!important}
+html.static [data-fade]{opacity:1!important;transform:none!important}
+html.static .grain,html.static .cursor,html.static #atmos,
+html.static .pre,html.static .pre__curtain{display:none!important}
+html.static .pan__track{height:auto;flex-direction:column;width:100%;gap:16px}
+html.static .pan__intro,html.static .pan__card{width:100%}
+html.static .manifesto{min-height:auto;padding-block:clamp(96px,13vw,200px)}
+</style>
+</head>
+<body>
+
+<div class="pre" id="pre">
+  <div class="pre__in">
+    <span class="pre__logo"><svg viewBox="0 0 150 26" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></span>
+    <span class="pre__bar"><i class="pre__fill" id="preFill"></i></span>
+    <span class="pre__n" id="preN">000</span>
+  </div>
+</div>
+<div class="pre__curtain" id="curtain"></div>
+
+<canvas id="atmos" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M64 192 192 64M88 64h104v104"/></symbol>
+  <symbol id="i-left" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M216 128H40m72-72-72 72 72 72"/></symbol>
+  <symbol id="i-right" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M40 128h176m-72-72 72 72-72 72"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="shell"><div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Black Alpha home"><svg viewBox="0 0 150 26" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#services"><span><i data-t="Services">Services</i></span></a>
+      <a class="nav__link" href="#approach"><span><i data-t="Approach">Approach</i></span></a>
+      <a class="nav__link" href="#about"><span><i data-t="About">About</i></span></a>
+      <a class="nav__link" href="#clients"><span><i data-t="Clients">Clients</i></span></a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="#services"><span class="btn__t">See services</span></a>
+      <a class="btn" href="#contact"><span class="btn__t">Get Started</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+  </div></div>
+</header>
+
+<div class="sheet" id="sheet" inert>
+  <a href="#services">Services</a><a href="#approach">Approach</a>
+  <a href="#about">About</a><a href="#clients">Clients</a>
+  <a class="btn" href="#contact"><span class="btn__t">Get Started</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <img id="heroImg" src="assets/img/professional-standing-between-modern-buildings-symbolizing-business-growth.webp"
+         alt="A lone figure standing between two towers, looking toward open sky" fetchpriority="high">
+  </div>
+  <div class="shell hero__in">
+    <h1 class="display" id="heroH1">
+      <span class="ln" data-line="From">From</span>
+      <span class="ln" data-line="Challenge">Challenge</span>
+      <span class="ln thin" data-line="to Growth">to Growth</span>
+    </h1>
+    <div class="hero__row">
+      <div data-fade>
+        <p class="lede hero__lede">Advisory across management, finance, branding, people and incorporation for founders building in Dubai and the GCC.</p>
+        <div class="hero__acts">
+          <a class="btn btn--lg" href="#contact"><span class="btn__t">Get Started</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#services"><span class="btn__t">See services</span></a>
+        </div>
+      </div>
+      <div class="hero__hud" data-fade>
+        <div class="hud glass"><b class="mono">07</b><span class="label">Advisory practices</span></div>
+        <div class="hud glass"><b>Dubai</b><span class="label">UAE, GCC, international</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="strip__track" id="strip">
+    <div class="strip__set">
+      <span class="strip__item">Management Consulting</span><span class="strip__item">Financial Advisory</span>
+      <span class="strip__item">AI Development</span><span class="strip__item">Company Incorporation</span>
+      <span class="strip__item">HR Consulting</span><span class="strip__item">Brand Strategy</span>
+      <span class="strip__item">Business Development</span>
+    </div>
+    <div class="strip__set">
+      <span class="strip__item">Management Consulting</span><span class="strip__item">Financial Advisory</span>
+      <span class="strip__item">AI Development</span><span class="strip__item">Company Incorporation</span>
+      <span class="strip__item">HR Consulting</span><span class="strip__item">Brand Strategy</span>
+      <span class="strip__item">Business Development</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto shell" id="about">
+  <p class="manifesto__type" id="manifesto">Black Alpha leads the pack, guiding businesses toward lasting success through expert strategy and execution. We don't just advise. We lead with impact.</p>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="pad shell" id="services">
+  <div data-fade>
+    <span class="label">Seven practices, one team</span>
+    <h2 class="h2" style="margin:18px 0 16px">Our Services</h2>
+    <p class="lede">Integrated advisory designed to guide your business from foundation to long-term growth.</p>
+  </div>
+
+  <div class="bento">
+    <article class="cell cell--xl glass" data-tilt data-fade>
+      <span class="cell__img"><img src="assets/img/business-professionals-with-data-visualization-overlay.webp" alt="" loading="lazy"></span>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body">
+        <h3 class="h3">AI Development Services</h3>
+        <p>We turn everyday operational friction into automated, data-driven workflows. Business first, so the AI you deploy moves the numbers that matter.</p>
+      </div>
+    </article>
+
+    <article class="cell cell--wide cell--solid" data-tilt data-fade>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">Management Consulting</h3><p>Strategy, feasibility studies, operations and org design. Hands-on work, not slide decks.</p></div>
+    </article>
+
+    <article class="cell glass" data-tilt data-fade>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">Financial Advisory</h3><p>Planning, valuations, cost optimisation and restructuring.</p></div>
+    </article>
+
+    <article class="cell glass" data-tilt data-fade>
+      <span class="cell__img"><img src="assets/img/corporate-strategy-presentation-in-dubai-office.webp" alt="" loading="lazy"></span>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">Company Incorporation</h3><p>Mainland, free zone, offshore and GCC expansion.</p></div>
+    </article>
+
+    <article class="cell glass" data-tilt data-fade>
+      <span class="cell__img"><img src="assets/img/home-trust-01.webp" alt="" loading="lazy"></span>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">HR Consulting</h3><p>Hiring, performance, payroll and compliance.</p></div>
+    </article>
+
+    <article class="cell glass" data-tilt data-fade>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">Branding Consulting</h3><p>Positioning, naming, identity and brand architecture.</p></div>
+    </article>
+
+    <article class="cell cell--wide glass" data-tilt data-fade>
+      <span class="cell__glow"></span>
+      <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      <div class="cell__body"><h3 class="h3">Business Development</h3><p>Market entry, go-to-market, partnerships and investor readiness across the UAE and GCC.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= HORIZONTAL PAN ================= -->
+<section class="pan" id="approach">
+  <div class="pan__track" id="panTrack">
+    <div class="pan__intro">
+      <h2 class="h2" style="margin-bottom:18px">Why clients trust us</h2>
+      <p class="lede">Clients choose us because we are not only experts, but invested in their success at every stage.</p>
+    </div>
+    <article class="pan__card glass"><span class="n">01</span>
+      <h3>Tailored solutions</h3><p>Each business is different. We build the strategy around your constraints, your market and your timeline, never a template.</p></article>
+    <article class="pan__card glass"><span class="n">02</span>
+      <h3>End-to-end support</h3><p>From planning to execution we stay at every step. The people who scope the work are the people who deliver it.</p></article>
+    <article class="pan__card"><span class="pan__fig"><img src="assets/img/home-trust-03.webp" alt="" loading="lazy"></span>
+      <span class="n">03</span><h3>Results that last</h3><p>We focus on sustainable growth rather than short-term fixes, and we tie every engagement back to a number you care about.</p></article>
+    <article class="pan__card glass"><span class="n">04</span>
+      <h3>Proven experience</h3><p>We have built businesses of all sizes and helped others grow. Most of our clients are SMEs and family businesses across Dubai and the wider Middle East.</p></article>
+  </div>
+</section>
+
+<!-- ================= PARALLAX BREAK ================= -->
+<section class="break">
+  <span class="break__fig"><img id="breakImg" src="assets/img/dubai-business-consulting-and-growth-strategy.webp" alt="" loading="lazy"></span>
+  <p class="break__q shell" data-fade>Years of experience yield leaders. Our years of experience yielded Black Alpha.</p>
+</section>
+
+<!-- ================= CLIENTS ================= -->
+<section class="pad shell" id="clients">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap">
+    <h2 class="h2" data-fade style="max-width:13ch">Clients who trusted us</h2>
+    <div class="rnav" data-fade>
+      <button class="rbtn" data-rail="prev" aria-label="Previous testimonial"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="rbtn" data-rail="next" aria-label="Next testimonial"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <figure class="quote glass"><blockquote>"Black Alpha brought clarity to our expansion strategy when the stakes were high. Their insights were practical and immediately actionable."</blockquote>
+      <figcaption><span class="av">MH</span><span><b>Michael Harrington</b><span class="small">Chief Executive Officer</span></span></figcaption></figure>
+    <figure class="quote glass"><blockquote>"They translated complex challenges into a clear roadmap. Execution improved across departments, and performance followed."</blockquote>
+      <figcaption><span class="av">LC</span><span><b>Laura Chen</b><span class="small">Chief Operating Officer</span></span></figcaption></figure>
+    <figure class="quote glass"><blockquote>"Their team demonstrated a deep understanding of regional market dynamics and operational realities."</blockquote>
+      <figcaption><span class="av">AM</span><span><b>Dr. Ahmed Al Mansoori</b><span class="small">Managing Director</span></span></figcaption></figure>
+    <figure class="quote glass"><blockquote>"In consulting, credibility comes from understanding both numbers and reality. Black Alpha delivered on both."</blockquote>
+      <figcaption><span class="av">SM</span><span><b>Sofia Martínez</b><span class="small">Founder and Executive Chair</span></span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="pad shell contact" id="contact" style="padding-top:0">
+  <div class="reach">
+    <h2 class="h2" data-fade>Get a free consultation</h2>
+    <p class="lede" data-fade>Tell us where the business is stuck. We will come back with a view, not a brochure.</p>
+    <a class="mail" data-fade href="mailto:info@blackalphaglobal.com">info@blackalphaglobal.com <svg style="width:18px;height:18px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="facts" data-fade>
+      <div><span>Coverage</span><span>UAE, GCC, international</span></div>
+      <div><span>Practices</span><span class="mono">07</span></div>
+      <div><span>Typical clients</span><span>SMEs and family businesses</span></div>
+    </div>
+  </div>
+  <form class="form glass" data-fade id="form" novalidate>
+    <div class="row">
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" required placeholder="Your name"><span class="err">Please enter your name.</span></div>
+      <div class="field"><label for="f-co">Company name</label><input id="f-co" required placeholder="Your company"><span class="err">Please enter your company.</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" required placeholder="you@company.com"><span class="err">Please enter a valid email address.</span></div>
+      <div class="field"><label for="f-tel">Phone or WhatsApp</label><input id="f-tel" type="tel" required placeholder="+971 50 000 0000"><span class="err">Please enter a valid phone number.</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="f-loc">Location</label><select id="f-loc" required><option value="">Select</option><option>UAE</option><option>GCC</option><option>International</option></select><span class="err">Please select a location.</span></div>
+      <div class="field"><label for="f-svc">Service</label><select id="f-svc" required><option value="">Select a service</option><option>AI Development Services</option><option>HR Consulting</option><option>Company Incorporation</option><option>Branding Consulting</option><option>Business Development</option><option>Financial Advisory &amp; Consulting</option><option>Management Consulting</option></select><span class="err">Please select a service.</span></div>
+    </div>
+    <div class="field"><label for="f-msg">Your message</label><span class="hint">A sentence on the situation is enough to start.</span>
+      <textarea id="f-msg" required placeholder="What are you working on?"></textarea><span class="err">Please add a short message.</span></div>
+    <button class="btn btn--lg" type="submit" id="submit" style="justify-content:center"><span class="btn__t">Send message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <p class="note">All fields are required. We reply within one business day.</p>
+    <div class="sent" id="sent" role="status">Thank you for contacting us. We will reach out to you shortly.</div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div class="foot__grid">
+      <div><p class="small" style="max-width:32ch">Business and growth consultancy. We turn market challenges into business victories, from research to execution.</p></div>
+      <div><h4>Links</h4><ul><li><a href="#about">About us</a></li><li><a href="#services">Our services</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">AI Development</a></li><li><a href="#services">HR Consulting</a></li><li><a href="#services">Brand Consulting</a></li><li><a href="#services">Management Consulting</a></li></ul></div>
+      <div><h4>Reach out</h4><ul><li><a href="mailto:info@blackalphaglobal.com">info@blackalphaglobal.com</a></li><li><a href="#services">Business Development</a></li><li><a href="#services">Company Incorporation</a></li><li><a href="#services">Financial Advisory</a></li></ul></div>
+    </div>
+    <div class="foot__mark"><svg viewBox="0 0 150 26" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></div>
+    <div class="foot__bar"><span>&copy;2026 Black Alpha. All rights reserved.</span><span>Dubai, United Arab Emirates</span></div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 150 26">
+<path d="M0 19.5744V0.399414H7.7253C9.10003 0.399414 10.2132 0.672392 11.0649 1.21835C11.9165 1.7643 12.5335 2.45007 12.9291 3.27566C13.3248 4.10125 13.5193 4.9335 13.5193 5.77906C13.5193 6.62463 13.2779 7.74317 12.7883 8.45557C12.2988 9.16798 11.6349 9.64069 10.7832 9.88038V9.21458C11.9903 9.46093 12.8956 10.0202 13.4992 10.8791C14.1027 11.738 14.4045 12.7034 14.4045 13.7686C14.4045 14.8339 14.1899 15.9192 13.7674 16.7914C13.3449 17.6636 12.6944 18.3427 11.8294 18.8354C10.9643 19.3281 9.87122 19.5744 8.55684 19.5744H0ZM3.70171 7.88299H7.67165C8.08072 7.88299 8.44955 7.80975 8.77143 7.66993C9.09332 7.53011 9.34815 7.3104 9.53592 7.01079C9.72369 6.71118 9.81757 6.33168 9.81757 5.85896C9.81757 5.38624 9.63651 4.78037 9.26768 4.38089C8.89885 3.98141 8.36907 3.78167 7.67165 3.78167H3.70171V7.88299ZM3.70171 16.1655H8.18131C8.67085 16.1655 9.11344 16.059 9.49568 15.8526C9.87792 15.6462 10.1797 15.3532 10.401 14.9737C10.6223 14.5942 10.7296 14.1481 10.7296 13.6355C10.7296 13.1228 10.6357 12.7766 10.4479 12.4237C10.2602 12.0709 9.97851 11.7846 9.59627 11.5782C9.21403 11.3718 8.74461 11.2652 8.18131 11.2652H3.70171V16.1655Z" fill="currentColor"/>
+<path d="M16.6855 19.5745V0H20.3336V19.5745H16.6855Z" fill="currentColor"/>
+<path d="M28.0432 19.9739C27.0037 19.9739 26.1252 19.7742 25.4077 19.3813C24.6902 18.9885 24.1403 18.4559 23.7714 17.7967C23.4026 17.1376 23.2148 16.4052 23.2148 15.6063C23.2148 14.8073 23.3154 14.3346 23.5233 13.782C23.7312 13.2294 24.0598 12.7433 24.5225 12.3239C24.9852 11.9044 25.6022 11.5516 26.3801 11.2653C26.9165 11.0722 27.5536 10.8991 28.298 10.7459C29.0423 10.5928 29.8806 10.453 30.8194 10.3132C31.7583 10.1734 32.791 10.0202 33.9176 9.85377L32.6032 10.5728C32.6032 9.72061 32.3953 9.09476 31.9863 8.69528C31.5772 8.2958 30.8865 8.09606 29.9208 8.09606C28.9552 8.09606 28.8278 8.22256 28.2443 8.48222C27.6609 8.74188 27.2586 9.19463 27.0238 9.85377L23.7245 8.81512C24.0933 7.62334 24.7773 6.65794 25.7899 5.91224C26.8025 5.16655 28.1773 4.7937 29.9208 4.7937C31.6644 4.7937 32.335 4.98678 33.3275 5.3796C34.32 5.77242 35.071 6.44488 35.5807 7.40363C35.869 7.93627 36.0367 8.46891 36.0903 9.00155C36.144 9.53419 36.1708 10.1267 36.1708 10.7859V19.5744H32.9788V16.6183L33.4348 17.2308C32.7306 18.1962 31.9662 18.8953 31.148 19.3281C30.3299 19.7608 29.2972 19.9739 28.0432 19.9739ZM28.821 17.1243C29.4916 17.1243 30.055 17.0044 30.5177 16.7714C30.9804 16.5384 31.3425 16.2654 31.6174 15.9658C31.8924 15.6662 32.0735 15.4132 32.174 15.2068C32.3618 14.814 32.4691 14.3612 32.5026 13.8419C32.5362 13.3226 32.5496 12.8898 32.5496 12.5436L33.6225 12.8099C32.5429 12.9897 31.6644 13.1362 30.9938 13.256C30.3232 13.3758 29.78 13.4824 29.3709 13.5822C28.9619 13.6821 28.5998 13.7886 28.2846 13.9018C27.9292 14.0416 27.6408 14.1948 27.4195 14.3612C27.1982 14.5277 27.0373 14.7074 26.9367 14.9005C26.8361 15.0936 26.7824 15.3133 26.7824 15.553C26.7824 15.7927 26.8629 16.1655 27.0305 16.3986C27.1982 16.6316 27.4329 16.8114 27.7347 16.9379C28.0364 17.0644 28.3986 17.1243 28.821 17.1243Z" fill="currentColor"/>
+<path d="M45.7083 19.9739C44.2062 19.9739 42.9187 19.641 41.8457 18.9752C40.7727 18.3094 39.9479 17.4039 39.3779 16.2587C38.8079 15.1136 38.5195 13.8219 38.5195 12.3838C38.5195 10.9457 38.8146 9.6274 39.4114 8.48222C40.0083 7.33705 40.8465 6.43822 41.9262 5.77908C43.0058 5.11994 44.2867 4.7937 45.762 4.7937C47.2373 4.7937 48.9004 5.21981 50.0605 6.07869C51.2207 6.93757 51.9583 8.10272 52.2802 9.58745L48.6322 10.5462C48.4176 9.8005 48.042 9.22126 47.5123 8.80181C46.9825 8.38235 46.3789 8.17596 45.7083 8.17596C45.0377 8.17596 44.3068 8.36238 43.8173 8.72857C43.3277 9.09476 42.9656 9.60077 42.7309 10.2333C42.4962 10.8658 42.3822 11.5848 42.3822 12.3838C42.3822 13.6355 42.6638 14.6475 43.2204 15.4265C43.777 16.2055 44.6086 16.5916 45.7083 16.5916C46.8081 16.5916 47.1568 16.4052 47.586 16.0324C48.0152 15.6595 48.3371 15.1269 48.5517 14.4345L52.2802 15.2068C51.8712 16.7315 51.0933 17.9099 49.9465 18.7355C48.7998 19.5611 47.3916 19.9739 45.7083 19.9739Z" fill="currentColor"/>
+<path d="M55.2695 19.5744L55.2964 0.399414H58.9981V12.1175L63.9068 5.19316H68.4133L63.1826 12.3838L68.762 19.5744H64.0141L58.9981 12.6501V19.5744H55.2695Z" fill="currentColor"/>
+<path d="M70.7754 19.5744L76.6767 0.399414H82.1219L88.0232 19.5744H84.2678L79.0103 2.66313H79.7078L74.5307 19.5744H70.7754ZM74.3161 15.5796V12.1974H84.5093V15.5796H74.3161Z" fill="currentColor"/>
+<path d="M90.5586 19.5745V0H94.2067V19.5745H90.5586Z" fill="currentColor"/>
+<path d="M97.3848 25.9661V5.19318H100.604V15.047H101.06V25.9661H97.3848ZM104.52 19.9739C103.078 19.9739 101.878 19.641 100.912 18.9752C99.9465 18.3094 99.2222 17.4039 98.7327 16.2587C98.2431 15.1136 98.0017 13.8219 98.0017 12.3838C98.0017 10.9457 98.2431 9.65403 98.726 8.50886C99.2088 7.36368 99.9196 6.4582 100.858 5.7924C101.797 5.1266 102.957 4.7937 104.332 4.7937C105.707 4.7937 106.927 5.11994 107.953 5.77908C108.979 6.43822 109.777 7.33705 110.347 8.47557C110.917 9.61408 111.199 10.919 111.199 12.3838C111.199 13.8486 110.917 15.1136 110.361 16.2587C109.804 17.4039 109.02 18.3094 108.02 18.9752C107.021 19.641 105.854 19.9739 104.52 19.9739ZM103.93 16.7514C104.714 16.7514 105.358 16.5584 105.861 16.1655C106.364 15.7727 106.733 15.2467 106.974 14.5876C107.216 13.9285 107.336 13.1894 107.336 12.3838C107.336 11.5782 107.209 10.8525 106.961 10.1933C106.713 9.53419 106.324 9.00155 105.801 8.60873C105.278 8.2159 104.607 8.01616 103.796 8.01616C102.984 8.01616 102.421 8.19593 101.952 8.56212C101.482 8.92831 101.14 9.43432 100.926 10.0935C100.711 10.7526 100.604 11.5116 100.604 12.3838C100.604 13.256 100.711 14.015 100.926 14.6741C101.14 15.3333 101.489 15.8393 101.978 16.2055C102.468 16.5717 103.118 16.7514 103.93 16.7514Z" fill="currentColor"/>
+<path d="M113.639 19.5744V0.399414H116.884V10.2532H117.34V19.5744H113.639ZM123.537 19.5744V12.7833C123.537 12.457 123.517 12.0376 123.483 11.5249C123.45 11.0122 123.336 10.4996 123.148 9.98691C122.96 9.47425 122.652 9.04148 122.229 8.69526C121.807 8.34905 121.203 8.17594 120.425 8.17594C119.647 8.17594 119.775 8.22254 119.419 8.32241C119.064 8.42228 118.729 8.60871 118.413 8.88834C118.098 9.16798 117.843 9.58077 117.642 10.1201C117.441 10.6594 117.34 11.3784 117.34 12.2773L115.248 11.2919C115.248 10.1534 115.483 9.08808 115.946 8.09604C116.408 7.104 117.112 6.29839 118.045 5.68585C118.977 5.07332 120.157 4.76705 121.579 4.76705C123 4.76705 123.637 4.96013 124.355 5.33964C125.072 5.71914 125.629 6.20518 126.025 6.79108C126.42 7.37698 126.709 7.98952 126.876 8.62202C127.044 9.25453 127.151 9.83378 127.185 10.3598C127.218 10.8857 127.238 11.2652 127.238 11.5049V19.5744H123.537Z" fill="currentColor"/>
+<path d="M129.916 12.0976C129.916 10.0203 130.681 8.14276 131.914 6.78454C133.148 5.42631 134.852 4.5874 136.736 4.5874C138.62 4.5874 138.567 4.80046 139.392 5.18662C140.243 5.5861 141.008 6.15869 141.631 6.87109C142.148 7.45699 142.577 8.1694 142.993 8.96835C143.187 8.58885 143.395 8.18271 143.623 7.74329C143.978 7.05751 144.374 6.27853 145.072 4.94028H148.532C148.109 5.75255 146.795 8.49564 146.319 9.42776C145.688 10.6462 145.186 11.6249 144.676 12.5437C145.058 13.316 145.481 14.1083 145.984 14.8806C146.681 15.9726 148.337 17.9433 150 19.1018C149.424 19.3681 146.346 21.2457 143.603 17.1044C142.523 15.4665 141.759 13.8021 141.088 12.3306C140.485 11.0124 139.962 9.86052 139.412 9.24133C139.063 8.84185 138.647 8.52893 138.191 8.31587C137.755 8.10947 137.266 8.00295 136.743 8.00295C135.723 8.00295 134.791 8.45569 134.121 9.20139C133.45 9.94042 133.034 10.9658 133.034 12.0976C133.034 13.2295 133.45 14.2481 134.121 14.9938C134.791 15.7262 135.717 16.1923 136.743 16.1923C137.769 16.1923 137.842 16.0524 138.299 15.8061C138.781 15.5464 139.204 15.1536 139.553 14.6676C139.955 14.1017 140.31 13.5957 140.625 13.103C141.095 14.1349 141.618 15.2601 142.255 16.4053C142.168 16.5252 142.081 16.6583 141.993 16.7848C141.37 17.657 140.572 18.3694 139.653 18.8688C138.775 19.3481 137.789 19.6145 136.743 19.6145C134.865 19.6145 133.155 18.7689 131.921 17.4107C130.687 16.0524 129.923 14.1749 129.923 12.1043L129.916 12.0976Z" fill="currentColor"/>
+</symbol></svg>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const FINE = matchMedia("(pointer:fine)").matches;
+
+/* Fall back to a fully static page if the viewer asked for less motion, or if
+   GSAP did not load. Without this second guard a missing script would leave
+   the preloader covering the page forever. */
+const HAS_GSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+const REDUCE   = matchMedia("(prefers-reduced-motion: reduce)").matches || !HAS_GSAP;
+
+if (REDUCE) document.documentElement.classList.add("static");
+
+if (!HAS_GSAP){
+  document.querySelector("#pre")?.remove();
+  document.querySelector("#curtain")?.remove();
+  ui();                       // forms, menu, rail still work without any timeline
+  return;
+}
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* ScrollToPlugin is not bundled; register a minimal equivalent for anchors. */
+gsap.registerPlugin({
+  name:"scrollTo",
+  init(t, v){ this._from = scrollY; this._to = v; },
+  render(p, d){ scrollTo(0, d._from + (d._to - d._from) * p); }
+});
+
+/* ============ ATMOSPHERE: drifting light pools + dust ============
+   Resolution independent, so the hero reads crisp at any width.      */
+function atmosphere(){
+  if (REDUCE) return;
+  const cv = $("#atmos"), ctx = cv.getContext("2d");
+  let w=0, h=0, dpr=1, pools=[], dust=[], vis=true;
+
+  const sprite = (() => {                       // pre-render the glow once, then blit
+    const s = 512, c = document.createElement("canvas");
+    c.width = c.height = s;
+    const cc = c.getContext("2d");
+    const g = cc.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+    g.addColorStop(0,   "rgba(255,255,255,.20)");
+    g.addColorStop(.45, "rgba(255,255,255,.055)");
+    g.addColorStop(1,   "rgba(255,255,255,0)");
+    cc.fillStyle = g; cc.fillRect(0,0,s,s);
+    return c;
+  })();
+
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = cv.width  = Math.floor(innerWidth  * dpr);
+    h = cv.height = Math.floor(innerHeight * dpr);
+    cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+    pools = Array.from({length:4}, (_,i) => ({
+      x:(.2+i*.22)*w, y:(.3+(i%2)*.34)*h, r:(360+i*130)*dpr,
+      sx:.00006+i*.000022, sy:.00009-i*.000012,
+      ax:(120+i*70)*dpr, ay:(90+i*55)*dpr, ph:i*1.7
+    }));
+    dust = Array.from({length:Math.round(innerWidth/26)}, () => ({
+      x:Math.random()*w, y:Math.random()*h,
+      r:(Math.random()*1.5+.35)*dpr, v:(Math.random()*.22+.05)*dpr,
+      a:Math.random()*.4+.12, ph:Math.random()*6.3
+    }));
+  };
+  size();
+  addEventListener("resize", size, { passive:true });
+  document.addEventListener("visibilitychange", () => { vis = !document.hidden; });
+
+  const frame = (t) => {
+    requestAnimationFrame(frame);
+    if (!vis) return;
+    ctx.clearRect(0,0,w,h);
+    ctx.globalCompositeOperation = "lighter";
+    for (const p of pools){
+      const x = p.x + Math.cos(t*p.sx + p.ph)*p.ax;
+      const y = p.y + Math.sin(t*p.sy + p.ph)*p.ay;
+      ctx.drawImage(sprite, x-p.r, y-p.r, p.r*2, p.r*2);
+    }
+    for (const d of dust){
+      d.y -= d.v; if (d.y < -4){ d.y = h+4; d.x = Math.random()*w; }
+      ctx.fillStyle = `rgba(255,255,255,${d.a*(.6+.4*Math.sin(t*.0016+d.ph))})`;
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ============ split the headline into per-character spans ============ */
+function splitLines(){
+  $$("#heroH1 .ln").forEach(ln => {
+    const txt = ln.dataset.line;
+    ln.textContent = "";
+    [...txt].forEach(c => {
+      const s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = c;
+      if (c === " ") s.style.width = ".26em";
+      ln.appendChild(s);
+    });
+  });
+  return $$("#heroH1 .ch");
+}
+
+/* ============ preloader into hero, one continuous take ============ */
+function boot(){
+  const chars = splitLines();
+  build();
+
+  if (REDUCE){
+    gsap.set(chars, { y:"0%" });
+    gsap.set("[data-fade]", { opacity:1, y:0 });
+    $("#pre").style.display = "none";
+    $("#curtain").style.display = "none";
+    return;
+  }
+
+  const fill = $("#preFill"), num = $("#preN"), c = { v:0 };
+  gsap.timeline()
+    .to(c, { v:100, duration:1.4, ease:"power2.inOut", onUpdate(){
+        const v = Math.round(c.v);
+        fill.style.width = v + "%";
+        num.textContent = String(v).padStart(3,"0");
+      }})
+    .to("#pre .pre__in", { opacity:0, y:-14, duration:.45, ease:"power2.in" }, "+=.1")
+    .set("#pre", { display:"none" })
+    .to("#curtain", { scaleY:0, duration:1.05, ease:"expo.inOut" }, "-=.08")
+    .from("#heroImg", { scale:1.22, duration:2.1, ease:"expo.out" }, "<")
+    .to(chars, { y:"0%", duration:1.1, ease:"expo.out", stagger:.02 }, "<.26")
+    .to(".hero [data-fade]", { opacity:1, y:0, duration:.85, ease:"power3.out", stagger:.08 }, "<.5")
+    .from(".nav", { y:-26, opacity:0, duration:.75, ease:"power3.out" }, "<.05");
+}
+
+/* ============ scroll choreography ============ */
+function build(){
+  if (!REDUCE) gsap.set("[data-fade]", { opacity:0, y:26 });
+
+  /* reveals: content arrives as you reach it (hero is driven by boot) */
+  if (!REDUCE) $$("[data-fade]").forEach(el => {
+    if (el.closest(".hero")) return;
+    gsap.to(el, { opacity:1, y:0, duration:.95, ease:"power3.out",
+      scrollTrigger:{ trigger:el, start:"top 88%", once:true } });
+  });
+
+  if (!REDUCE){
+    /* hero: image drifts slower than the type, type lifts away */
+    gsap.to("#heroImg", { yPercent:12, ease:"none",
+      scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true }});
+    gsap.to(".hero__in", { yPercent:-20, opacity:0, ease:"none",
+      scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true }});
+
+    /* marquee: constant drift, and scroll shoves it along */
+    const strip = $("#strip");
+    const half = strip.scrollWidth / 2;
+    gsap.to(strip, { x:-half, duration:26, ease:"none", repeat:-1 });
+    gsap.to(strip, { x:`-=${half*.5}`, ease:"none",
+      scrollTrigger:{ trigger:".strip", start:"top bottom", end:"bottom top", scrub:1.2 }});
+  }
+
+  /* manifesto: pinned, words ignite in sequence as you scrub */
+  const man = $("#manifesto");
+  const words = man.textContent.trim().split(/\s+/);
+  man.textContent = "";
+  words.forEach((word,i) => {
+    const s = document.createElement("span");
+    s.className = "w"; s.textContent = word;
+    man.appendChild(s);
+    if (i < words.length-1) man.appendChild(document.createTextNode(" "));
+  });
+  const ws = $$(".w", man);
+  if (REDUCE) ws.forEach(w => w.classList.add("on"));
+  else ScrollTrigger.create({
+    trigger:".manifesto", start:"top top", end:() => `+=${innerHeight*1.6}`,
+    pin:true, scrub:.6, invalidateOnRefresh:true,
+    onUpdate(self){
+      const lit = Math.round(self.progress * ws.length);
+      ws.forEach((w,i) => w.classList.toggle("on", i < lit));
+    }
+  });
+
+  /* horizontal pan: the four reasons travel past a pinned viewport */
+  const track = $("#panTrack");
+  if (!REDUCE && matchMedia("(min-width:861px)").matches){
+    gsap.to(track, { x:() => -(track.scrollWidth - innerWidth), ease:"none",
+      scrollTrigger:{ trigger:".pan", start:"top top",
+        end:() => `+=${track.scrollWidth - innerWidth}`,
+        pin:true, scrub:1, invalidateOnRefresh:true, anticipatePin:1 }});
+  }
+
+  if (!REDUCE){
+    gsap.fromTo("#breakImg", { yPercent:-8 }, { yPercent:8, ease:"none",
+      scrollTrigger:{ trigger:".break", start:"top bottom", end:"bottom top", scrub:true }});
+    gsap.from(".foot__mark", { yPercent:40, opacity:0, duration:1, ease:"power3.out",
+      scrollTrigger:{ trigger:".foot__mark", start:"top 95%", once:true }});
+    gsap.to("#progress", { scaleX:1, ease:"none",
+      scrollTrigger:{ trigger:document.body, start:"top top", end:"bottom bottom", scrub:.3 }});
+  }
+
+  ScrollTrigger.create({ start:0, end:"max",
+    onUpdate:(s) => $("#nav").classList.toggle("stuck", s.scroll() > 60) });
+}
+
+/* ============ pointer micro-interactions ============ */
+function pointer(){
+  if (!FINE || REDUCE) return;
+
+  const cur = $("#cursor");
+  const cx = gsap.quickTo(cur, "x", { duration:.42, ease:"power3" });
+  const cy = gsap.quickTo(cur, "y", { duration:.42, ease:"power3" });
+  addEventListener("pointermove", (e) => { cur.classList.add("on"); cx(e.clientX); cy(e.clientY); }, { passive:true });
+  $$("a, button, .cell").forEach(el => {
+    el.addEventListener("pointerenter", () => cur.classList.add("grow"));
+    el.addEventListener("pointerleave", () => cur.classList.remove("grow"));
+  });
+
+  /* magnetic buttons, with the fill growing from the cursor */
+  $$(".btn").forEach(btn => {
+    const qx = gsap.quickTo(btn, "x", { duration:.5, ease:"power3" });
+    const qy = gsap.quickTo(btn, "y", { duration:.5, ease:"power3" });
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty("--ox", `${((e.clientX-r.left)/r.width)*100}%`);
+      btn.style.setProperty("--oy", `${((e.clientY-r.top)/r.height)*100}%`);
+      qx((e.clientX-r.left-r.width/2)*.26); qy((e.clientY-r.top-r.height/2)*.4);
+    });
+    btn.addEventListener("pointerleave", () => { qx(0); qy(0); });
+  });
+
+  /* bento: 3D tilt toward the cursor, spotlight follows */
+  $$("[data-tilt]").forEach(card => {
+    const rx = gsap.quickTo(card, "rotationX", { duration:.6, ease:"power3" });
+    const ry = gsap.quickTo(card, "rotationY", { duration:.6, ease:"power3" });
+    const qz = gsap.quickTo(card, "z",         { duration:.6, ease:"power3" });
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+      card.style.setProperty("--mx", `${px*100}%`);
+      card.style.setProperty("--my", `${py*100}%`);
+      ry((px-.5)*9); rx((.5-py)*9); qz(38);
+    });
+    card.addEventListener("pointerleave", () => { rx(0); ry(0); qz(0); });
+  });
+}
+
+/* ============ UI wiring ============ */
+function ui(){
+  const burger = $("#burger"), sheet = $("#sheet");
+  const setSheet = (open) => {
+    sheet.classList.toggle("on", open);
+    open ? sheet.removeAttribute("inert") : sheet.setAttribute("inert","");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.classList.toggle("lock", open);
+    if (open) sheet.querySelector("a")?.focus();
+  };
+  burger.addEventListener("click", () => setSheet(!sheet.classList.contains("on")));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheet.classList.contains("on")){ setSheet(false); burger.focus(); }
+  });
+  matchMedia("(min-width:1001px)").addEventListener("change", (e) => { if (e.matches) setSheet(false); });
+
+  /* testimonial rail: arrows plus inertial drag */
+  const rail = $("#rail");
+  const step = () => (rail.querySelector(".quote")?.offsetWidth || 420) + 18;
+  $$("[data-rail]").forEach(b => b.addEventListener("click", () =>
+    rail.scrollBy({ left: b.dataset.rail === "next" ? step() : -step(), behavior: REDUCE ? "auto" : "smooth" })));
+
+  let down=false, sx=0, sl=0, moved=0, vel=0, last=0, glide=0;
+  rail.addEventListener("pointerdown", (e) => {
+    down=true; moved=0; vel=0; sx=e.clientX; sl=rail.scrollLeft; last=e.clientX;
+    cancelAnimationFrame(glide); rail.setPointerCapture(e.pointerId);
+  });
+  rail.addEventListener("pointermove", (e) => {
+    if(!down) return;
+    const d = e.clientX - sx;
+    if (Math.abs(d) > 4) rail.classList.add("drag");
+    moved = Math.abs(d); vel = e.clientX - last; last = e.clientX;
+    rail.scrollLeft = sl - d;
+  });
+  const release = () => {
+    if(!down) return;
+    down=false; rail.classList.remove("drag");
+    if (REDUCE) return;
+    let v = vel * 1.6;
+    const decay = () => { v *= .94; rail.scrollLeft -= v; if (Math.abs(v) > .4) glide = requestAnimationFrame(decay); };
+    decay();
+  };
+  rail.addEventListener("pointerup", release);
+  rail.addEventListener("pointercancel", release);
+  rail.addEventListener("click", (e) => { if (moved > 6) e.preventDefault(); }, true);
+
+  /* form */
+  const form = $("#form"), sent = $("#sent"), submit = $("#submit"), label = submit.querySelector(".btn__t");
+  const ok = (el) => {
+    if (!el.value.trim()) return false;
+    if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value);
+    if (el.type === "tel")   return el.value.replace(/\D/g,"").length >= 7;
+    return true;
+  };
+  const mark = (el) => el.closest(".field").classList.toggle("bad", !ok(el));
+  const fields = () => $$("#form input, #form select, #form textarea");
+  fields().forEach(el => {
+    el.addEventListener("blur",  () => mark(el));
+    el.addEventListener("input", () => { if (el.closest(".field").classList.contains("bad")) mark(el); });
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = fields(); f.forEach(mark);
+    const bad = f.find(el => !ok(el));
+    if (bad){ bad.focus(); return; }
+    submit.disabled = true; submit.style.opacity = ".6"; label.textContent = "Sending";
+    setTimeout(() => {                    // demo only: wire to the real endpoint
+      form.reset(); sent.classList.add("on");
+      submit.disabled = false; submit.style.opacity = ""; label.textContent = "Send message";
+    }, 850);
+  });
+
+  /* anchors, offset for the floating nav; close the sheet first */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a) return;
+    const t = $(a.getAttribute("href"));
+    if (!t) return;
+    e.preventDefault();
+    const go = () => {
+      const y = t.getBoundingClientRect().top + scrollY - 88;
+      if (REDUCE) scrollTo(0, y);
+      else gsap.to(window, { scrollTo:y, duration:1, ease:"power3.inOut", overwrite:true });
+    };
+    if (sheet.classList.contains("on")){ setSheet(false); requestAnimationFrame(go); } else go();
+  });
+}
+
+atmosphere();
+pointer();
+ui();
+if (document.readyState === "complete") boot();
+else {
+  /* a stalled asset must never leave the curtain covering the page */
+  let started = false;
+  const once = () => { if (started) return; started = true; boot(); };
+  addEventListener("load", once, { once:true });
+  setTimeout(once, 4000);
+}
+})();
+</script>
+</body>
+</html>
