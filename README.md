@@ -22,7 +22,7 @@ about.html                 about us
 assets/css/site.css        shared stylesheet for both pages
 assets/js/site.js          shared behaviour, every block guards its own elements
 assets/img/                photography and the Black Alpha logo
-vercel.json                static hosting config: clean URLs, asset caching, security headers
+vercel.json                static hosting config: clean URLs, caching, security headers
 build-artifact.py          bundles everything into one self-contained file
 ```
 
@@ -80,6 +80,14 @@ document shell, producing a single file for hosts that block external requests.
 ```bash
 python3 build-artifact.py
 ```
+
+## Caching
+
+`site.css` and `site.js` have stable filenames, so they are served
+`max-age=0, must-revalidate`, never `immutable`. Immutable caching on an
+unversioned filename strands returning visitors on the previous deploy's
+stylesheet; that happened once here and is worth not repeating. Images get a
+week of freshness with background revalidation.
 
 ## Content
 
