@@ -14,6 +14,16 @@ if (!REDUCE){
   $$(".rv").forEach(el => el.classList.add("in"));
 }
 
+/* sequenced blocks: add .go once they enter, and let CSS own the timing.
+   Used by the four-step approach, where the order carries meaning. */
+const seq = $$("[data-seq]");
+if (seq.length){
+  const sio = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting){ e.target.classList.add("go"); sio.unobserve(e.target); }
+  }, { threshold:.25 });
+  seq.forEach(el => sio.observe(el));
+}
+
 /* aurora costs nothing once the hero is out of view */
 const hero = document.querySelector(".hero");
 if (hero) new IntersectionObserver(([e]) => hero.classList.toggle("paused", !e.isIntersecting))
