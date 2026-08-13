@@ -160,13 +160,13 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .aurora{position:absolute; inset:-25%; z-index:0; pointer-events:none; contain:strict}
 .aurora i{position:absolute; display:block; border-radius:50%;
   background:radial-gradient(circle, rgba(255,255,255,.20), rgba(255,255,255,.05) 45%, transparent 70%);
-  filter:blur(60px); will-change:transform}
-.aurora i:nth-child(1){width:46vw; height:46vw; left:4%;  top:6%;  animation:drift1 26s ease-in-out infinite alternate}
-.aurora i:nth-child(2){width:38vw; height:38vw; left:52%; top:32%; animation:drift2 32s ease-in-out infinite alternate}
-.aurora i:nth-child(3){width:30vw; height:30vw; left:26%; top:56%; animation:drift3 22s ease-in-out infinite alternate}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}      to{transform:translate3d(9vw,6vh,0) scale(1.18)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}    to{transform:translate3d(-11vw,-7vh,0) scale(.92)}}
-@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}    to{transform:translate3d(7vw,-9vh,0) scale(1.2)}}
+  filter:blur(44px); will-change:transform}
+.aurora i:nth-child(1){width:38vw; height:38vw; left:4%;  top:6%;  animation:drift1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:32vw; height:32vw; left:52%; top:32%; animation:drift2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:26vw; height:26vw; left:26%; top:56%; animation:drift3 22s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(-4vw,-3vh,0)} to{transform:translate3d(7vw,5vh,0)}}
+@keyframes drift2{from{transform:translate3d(5vw,3vh,0)}   to{transform:translate3d(-8vw,-6vh,0)}}
+@keyframes drift3{from{transform:translate3d(-3vw,4vh,0)}  to{transform:translate3d(6vw,-7vh,0)}}
 .hero.paused .aurora i{animation-play-state:paused}
 
 .hero__in{position:relative; z-index:1; width:100%}
