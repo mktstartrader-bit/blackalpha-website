@@ -63,74 +63,97 @@ panels.forEach(p => {
 if (matchMedia("(pointer:fine)").matches && !REDUCE)
   panels.forEach(p => p.addEventListener("pointerenter", () => open(p)));
 
-/* AI section: a live node graph that reacts to the cursor.
-   rAF only runs while the section is on screen, so it costs nothing on the
-   rest of the page. Skipped entirely under reduced motion. */
+/* AI section: a flowing particle-wave mesh.
+   A grid of points is displaced by summed sine waves and projected with
+   perspective, so it reads as a landscape receding to a horizon. Kept cheap
+   by rendering at 1x, running at 30fps, drawing square dots rather than arcs,
+   and bucketing by brightness so fillStyle is set a handful of times per
+   frame instead of once per point. rAF only runs while the section is on
+   screen. */
 const aiCv = $("#aiCanvas");
 if (aiCv && !REDUCE){
   const ctx = aiCv.getContext("2d", { alpha: true });
   const sec = aiCv.closest(".ai");
-  const LINK = 148, PULL = 190;
-  let w = 0, h = 0, dpr = 1, nodes = [], raf = 0, live = false;
-  const mouse = { x: -9999, y: -9999 };
+  const BUCKETS = 12;                 // brightness levels, one fillStyle each
+
+  let w = 0, h = 0, cols = 0, rows = 0, horizonY = 0;
+  let raf = 0, live = false, lastPaint = 0, t = 0;
+  const STEP = 1000 / 30;
+  const mouse = { x: -9999, y: -9999, on: false };
+  const bins = Array.from({ length: BUCKETS }, () => []);   // reused, never reallocated
 
   const size = () => {
     const r = sec.getBoundingClientRect();
-    dpr = 1;   // diffuse graph: a retina buffer costs 4x fill for no visible gain
-    w = aiCv.width  = Math.max(1, Math.round(r.width  * dpr));
-    h = aiCv.height = Math.max(1, Math.round(r.height * dpr));
-    const count = Math.min(40, Math.max(16, Math.round(r.width / 34)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - .5) * .16 * dpr, vy: (Math.random() - .5) * .16 * dpr,
-      r: (Math.random() * 1.5 + 1) * dpr
-    }));
+    w = aiCv.width  = Math.max(1, Math.round(r.width));
+    h = aiCv.height = Math.max(1, Math.round(r.height));
+    cols = Math.max(24, Math.min(128, Math.round(w / 13)));
+    rows = Math.max(16, Math.min(46, Math.round(h / 26)));
+    horizonY = h * 0.30;              // the top third stays empty, as in the reference
   };
 
-  let lastPaint = 0;
-  const STEP = 1000 / 30;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    if (now - lastPaint < STEP) return;   // 30fps is plenty for a slow drift
+    if (now - lastPaint < STEP) return;
     lastPaint = now;
-    ctx.clearRect(0, 0, w, h);
-    const link = LINK * dpr, pull = PULL * dpr;
+    t += 0.015;
 
-    for (const n of nodes){
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > w) n.vx *= -1;
-      if (n.y < 0 || n.y > h) n.vy *= -1;
-    }
-    // edges between nearby nodes, faded by distance
-    for (let i = 0; i < nodes.length; i++){
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++){
-        const b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const d2 = dx*dx + dy*dy;
-        if (d2 > link*link) continue;
-        const t = 1 - Math.sqrt(d2) / link;
-        ctx.strokeStyle = `rgba(255,255,255,${(t * .26).toFixed(3)})`;
-        ctx.lineWidth = dpr * .7;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.clearRect(0, 0, w, h);
+    for (const b of bins) b.length = 0;
+
+    const cx = w / 2, TAU = Math.PI * 2;
+    for (let j = 0; j < rows; j++){
+      // rows bunch toward the horizon, so the surface recedes
+      const rowT = j / (rows - 1);
+      const p = Math.pow(rowT, 1.9);
+      const yBase = horizonY + (h * 1.18 - horizonY) * p;
+      const rowW  = w * (0.16 + 1.12 * p);
+      const amp   = 7 + 52 * p;
+      const dot   = p > 0.55 ? 2 : p > 0.26 ? 1.5 : 1;
+      const depth = 0.42 + 0.58 * p;
+      const v = rowT * Math.PI * 3;
+
+      for (let i = 0; i < cols; i++){
+        const colT = i / (cols - 1);
+        const sx = cx + (colT - 0.5) * rowW;
+        if (sx < -6 || sx > w + 6) continue;
+
+        const u = colT * TAU * 2;
+        // three summed waves give the folded, dune-like surface
+        const wave = Math.sin(u + t * 0.9) * 0.55
+                   + Math.sin(v * 1.3 - t * 0.7) * 0.45
+                   + Math.sin((u + v) * 0.7 + t * 0.4) * 0.35;
+        const sy = yBase + wave * amp;
+        if (sy < -6 || sy > h + 6) continue;
+
+        // crests catch the light; the cursor lifts a soft pool
+        let lit = 0.18 + 0.92 * Math.pow((wave + 1.35) / 2.7, 1.35);
+        if (mouse.on){
+          const dx = sx - mouse.x, dy = sy - mouse.y;
+          const d2 = dx*dx + dy*dy;
+          if (d2 < 48400) lit += (1 - Math.sqrt(d2) / 220) * 0.9;
+        }
+        const a = Math.max(0, Math.min(1, lit)) * depth;
+        if (a < 0.04) continue;
+
+        bins[Math.min(BUCKETS - 1, (a * BUCKETS) | 0)].push(sx, sy, dot);
       }
     }
-    // the cursor becomes a node too, so the graph answers the pointer
-    for (const n of nodes){
-      const dx = n.x - mouse.x, dy = n.y - mouse.y;
-      const d = Math.hypot(dx, dy);
-      const near = d < pull ? 1 - d / pull : 0;
-      if (near > 0){
-        ctx.strokeStyle = `rgba(255,255,255,${(near * .34).toFixed(3)})`;
-        ctx.lineWidth = dpr * .8;
-        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-      }
-      ctx.fillStyle = `rgba(255,255,255,${(.45 + near * .55).toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + near * .8), 0, 6.2832); ctx.fill();
+
+    // one fillStyle per brightness level, then that level's points in one pass
+    for (let b = 0; b < BUCKETS; b++){
+      const arr = bins[b];
+      if (!arr.length) continue;
+      ctx.fillStyle = `rgba(255,255,255,${((b + 0.5) / BUCKETS).toFixed(3)})`;
+      for (let k = 0; k < arr.length; k += 3) ctx.fillRect(arr[k], arr[k+1], arr[k+2], arr[k+2]);
     }
   };
 
-  const start = () => { if (!live){ live = true; raf = requestAnimationFrame(frame); } };
+  const animates = () => innerWidth >= 760 && matchMedia("(pointer:fine)").matches;
+  const paintOnce = () => { lastPaint = -1e9; frame(performance.now()); cancelAnimationFrame(raf); live = false; };
+  const start = () => {
+    if (!animates()){ paintOnce(); return; }
+    if (!live){ live = true; raf = requestAnimationFrame(frame); }
+  };
   const stop  = () => { if (live){ live = false; cancelAnimationFrame(raf); } };
 
   let sized = 0;
@@ -145,15 +168,16 @@ if (aiCv && !REDUCE){
     sec.classList.toggle("paused", !e.isIntersecting);
     if (e.isIntersecting){ sizeIfChanged(); start(); } else stop();
   }, { threshold: 0 }).observe(sec);
-  document.addEventListener("visibilitychange", () => { document.hidden ? stop() : (sec.classList.contains("paused") || start()); });
+  document.addEventListener("visibilitychange", () => {
+    document.hidden ? stop() : (sec.classList.contains("paused") || start());
+  });
 
   if (matchMedia("(pointer:fine)").matches){
     sec.addEventListener("pointermove", (ev) => {
       const r = aiCv.getBoundingClientRect();
-      mouse.x = (ev.clientX - r.left) * dpr;
-      mouse.y = (ev.clientY - r.top)  * dpr;
+      mouse.x = ev.clientX - r.left; mouse.y = ev.clientY - r.top; mouse.on = true;
     });
-    sec.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    sec.addEventListener("pointerleave", () => { mouse.on = false; });
   }
 }
 
