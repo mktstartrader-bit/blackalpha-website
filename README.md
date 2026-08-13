@@ -17,8 +17,11 @@ python3 -m http.server 8899
 ## Layout
 
 ```
-index.html                 the page (inline CSS + JS)
-assets/img/                brand photography and logo, pulled from the live site
+index.html                 home
+about.html                 about us
+assets/css/site.css        shared stylesheet for both pages
+assets/js/site.js          shared behaviour, every block guards its own elements
+assets/img/                photography and the Black Alpha logo
 vercel.json                static hosting config: clean URLs, asset caching, security headers
 build-artifact.py          bundles everything into one self-contained file
 ```
@@ -77,6 +80,17 @@ document shell, producing a single file for hosts that block external requests.
 ```bash
 python3 build-artifact.py
 ```
+
+## Content
+
+Copy comes from the client's live site, with two corrections worth flagging:
+
+- Their About hero reads *"expert strategy! Black we deliver management
+  consulting services"*. The stray fragment is dropped here.
+- Mission and vision are labelled one way on their homepage and the opposite
+  way on their About page. This build follows the About page: mission is *"to
+  outperform, not just perform"*, vision is *"to stay close to you"*. Worth
+  settling before launch so the two pages agree.
 
 ## Known limits
 

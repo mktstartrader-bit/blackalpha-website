@@ -16,6 +16,7 @@ ROOT = pathlib.Path(__file__).parent
 CACHE = ROOT / ".fontcache"
 SRC = ROOT / "index.html"
 OUT = ROOT / "blackalpha-redesign.artifact.html"
+LIVE = "https://black-alpha-redesign.vercel.app"
 
 # Geist and Geist Mono are variable fonts: one file covers every weight.
 FONTS = {
@@ -46,6 +47,18 @@ def main() -> int:
         f"format('woff2');font-weight:100 900;font-style:normal;font-display:swap}}"
         for fam, (f, u) in zip(("Geist", "Geist Mono"), FONTS.items())
     )
+    # CSS and JS are external now that the site has more than one page
+    css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    js  = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+    html = html.replace('<link rel="stylesheet" href="assets/css/site.css">',
+                        f"<style>\n{css}\n</style>")
+    html = html.replace('<script src="assets/js/site.js" defer></script>',
+                        f"<script>\n{js}\n</script>")
+
+    # the artifact is a single page, so cross-page links must resolve somewhere
+    html = html.replace('href="/about"', f'href="{LIVE}/about"')
+    html = re.sub(r'href="/#', f'href="{LIVE}/#', html)
+
     html = re.sub(r'<link rel="preconnect"[^>]*>\s*', "", html)
     html = re.sub(r"<!-- Production note:.*?-->\s*", "", html, flags=re.S)
     html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>',
@@ -69,11 +82,13 @@ def main() -> int:
     html = html.replace("<title>Black Alpha | Business &amp; Growth Consultancy</title>",
                         "<title>Black Alpha Redesign</title>", 1).lstrip()
 
-    # only flag URLs the browser would actually fetch. Bare https:// inside a
-    # license comment (GSAP ships one) is inert and must not fail the build.
+    # Only flag URLs the browser would fetch to *render* the page. A bare
+    # https:// inside a comment is inert, and links out to the live site are
+    # navigation the viewer chooses to follow, not a blocked subresource.
     leftovers = [
         u for u in re.findall(r'(?:src|href)\s*=\s*["\'](https?://[^"\']+)|url\((https?://[^)]+)\)', html)
-        for u in u if u and "w3.org" not in u
+        for u in u
+        if u and "w3.org" not in u and not u.startswith(LIVE)
     ]
     if leftovers:
         print("external refs remain (artifact CSP will block these):", leftovers)
