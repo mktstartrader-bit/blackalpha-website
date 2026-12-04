@@ -13,3 +13,4 @@ node_modules/
 # os
 .DS_Store
 Thumbs.db
+brand-source/*.png

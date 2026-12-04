@@ -24,7 +24,7 @@ if (seq.length){
   seq.forEach(el => sio.observe(el));
 }
 
-/* aurora costs nothing once the hero is out of view */
+/* the hero mark stops drifting once the hero is out of view */
 const hero = document.querySelector(".hero");
 if (hero) new IntersectionObserver(([e]) => hero.classList.toggle("paused", !e.isIntersecting))
   .observe(hero);
@@ -48,7 +48,7 @@ const buildThemeIO = () => {
     for (const e of es) e.isIntersecting ? lit.add(e.target) : lit.delete(e.target);
     nav.classList.toggle("on-dark", lit.size > 0);
   }, { rootMargin:`-${BAND}px 0px -${Math.max(0, innerHeight - BAND - 1)}px 0px` });
-  $$(".t-dark").forEach(el => themeIO.observe(el));
+  $$(".t-dark, .t-grey").forEach(el => themeIO.observe(el));
 };
 buildThemeIO();
 addEventListener("resize", buildThemeIO, { passive:true });
@@ -143,7 +143,7 @@ if (aiCv && !REDUCE){
     for (let b = 0; b < BUCKETS; b++){
       const arr = bins[b];
       if (!arr.length) continue;
-      ctx.fillStyle = `rgba(255,255,255,${((b + 0.5) / BUCKETS).toFixed(3)})`;
+      ctx.fillStyle = `rgba(230,255,40,${((b + 0.5) / BUCKETS).toFixed(3)})`;   // brand lime
       for (let k = 0; k < arr.length; k += 3) ctx.fillRect(arr[k], arr[k+1], arr[k+2], arr[k+2]);
     }
   };

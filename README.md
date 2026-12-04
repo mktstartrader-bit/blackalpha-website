@@ -2,7 +2,7 @@
 
 **Live:** https://black-alpha-redesign.vercel.app
 
-A cinematic monochrome redesign concept for [blackalphaglobal.com](https://www.blackalphaglobal.com/),
+A redesign concept, built to the 2026 BLACKALPHA brand kit, for [blackalphaglobal.com](https://www.blackalphaglobal.com/),
 built with the company's real copy, logo, and photography.
 
 Static site. No build step, no framework, no package manager.
@@ -28,23 +28,29 @@ build-artifact.py          bundles everything into one self-contained file
 
 ## Design system
 
-| Token | Value | Role |
-|---|---|---|
-Sections carry their own theme with `.t-light` / `.t-dark`, which swap one token
-set. Components never hardcode a colour, so any block renders correctly in
-either theme and the page can alternate light and dark freely.
+Built to the **BLACKALPHA 2026 brand kit** ("Make Strategy Move").
 
-| Token | Light | Dark |
+| Brand colour | Hex | Use |
 |---|---|---|
-| `--bg` | `#ffffff` | `#0b0b0d` |
-| `--fg` | `#0b0b0d` | `#f7f7f5` |
-| `--muted` | `#5d5d66` | `#9c9ca5` |
-| `--faint` | `#6b6b74` | `#8e8e97` |
-| `--surface` | `#f5f5f3` | `#16161a` |
+| Black | `#000000` | primary ground |
+| White | `#FFFFFF` | type on dark, light sections |
+| Graphite | `#50555B` | section ground (`.t-grey`), muted text on white |
+| Lime | `#E6FF28` | signal only: labels, primary actions, the mark, active states |
 
-Zero chroma throughout: contrast carries the hierarchy. Type is Geist with
-Geist Mono for figures. Radii are locked to surfaces `20px`, inner `12px`,
-interactive full-pill. Every text token passes WCAG AA in both themes.
+Sections carry their own theme with `.t-light` / `.t-dark` / `.t-grey` / `.t-lime`,
+which swap one token set (`--bg --fg --muted --line --surface --accent --btn-*`).
+Lime never appears as text on white; on light grounds it is only a fill behind
+black text.
+
+**Logo.** The wordmark and the gradient "A" mark are vector traces of the kit's
+artwork (`assets/img/blackalpha-*.svg`, `favicon.svg`). Replace them with the
+designer's master SVGs when available.
+
+**Type.** The brand face is Aktiv Grotesk Extended (licensed). Until a webfont
+licence is in place, Archivo at its widest width axis (`font-stretch:125%`)
+stands in; swap the family in `--font` once licensed.
+
+Corners are tight (10 / 6 / 4px): the identity is sharp and extended.
 
 ## Motion
 
@@ -95,10 +101,9 @@ Copy comes from the client's live site, with two corrections worth flagging:
 
 - Their About hero reads *"expert strategy! Black we deliver management
   consulting services"*. The stray fragment is dropped here.
-- Mission and vision are labelled one way on their homepage and the opposite
-  way on their About page. This build follows the About page: mission is *"to
-  outperform, not just perform"*, vision is *"to stay close to you"*. Worth
-  settling before launch so the two pages agree.
+- Purpose, vision, mission, values, the four-stage approach and the
+  differentiators now come from the 2026 brand kit, which also resolves the
+  earlier mission/vision mix-up between the old homepage and About page.
 
 ## Known limits
 

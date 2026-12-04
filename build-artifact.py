@@ -3,7 +3,7 @@
 Bundle index.html into a single self-contained file for hosting where external
 requests are blocked (Claude Artifacts, email, offline review).
 
-Inlines the Geist/Geist Mono woff2 as @font-face data URIs and every local image
+Inlines the Archivo variable woff2 (latin) as an @font-face data URI and every local image
 as a base64 data URI, then strips the document shell the artifact host supplies.
 
     python3 build-artifact.py
@@ -18,20 +18,26 @@ SRC = ROOT / "index.html"
 OUT = ROOT / "blackalpha-redesign.artifact.html"
 LIVE = "https://black-alpha-redesign.vercel.app"
 
-# Geist and Geist Mono are variable fonts: one file covers every weight.
-FONTS = {
-    "geist.woff2": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2",
-    "geistmono.woff2": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko.woff2",
-}
+# Archivo is variable on weight and width: one file covers the whole brand
+# range, including the extended cuts that stand in for Aktiv Grotesk Ex.
+FONT_CSS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 
-def font_bytes(name: str, url: str) -> bytes:
+def fetch(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    return urllib.request.urlopen(req, timeout=30).read()
+
+
+def font_bytes() -> bytes:
+    """The latin subset of Archivo, resolved from the Google Fonts CSS."""
     CACHE.mkdir(exist_ok=True)
-    hit = CACHE / name
+    hit = CACHE / "archivo.woff2"
     if not hit.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        hit.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+        css = fetch(FONT_CSS).decode()
+        block = css.split("/* latin */")[-1]
+        url = re.search(r"url\((https://[^)]+\.woff2)\)", block).group(1)
+        hit.write_bytes(fetch(url))
     return hit.read_bytes()
 
 
@@ -42,11 +48,8 @@ def b64(data: bytes) -> str:
 def main() -> int:
     html = SRC.read_text(encoding="utf-8")
 
-    face = "\n".join(
-        f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b64(font_bytes(f, u))}) "
-        f"format('woff2');font-weight:100 900;font-style:normal;font-display:swap}}"
-        for fam, (f, u) in zip(("Geist", "Geist Mono"), FONTS.items())
-    )
+    face = (f"@font-face{{font-family:'Archivo';src:url(data:font/woff2;base64,{b64(font_bytes())}) "
+            f"format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}}")
     # CSS and JS are external now that the site has more than one page
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     js  = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
@@ -99,7 +102,7 @@ def main() -> int:
 
     OUT.write_text(html, encoding="utf-8")
     print(f"wrote {OUT.name}  {len(html.encode())/1024/1024:.2f} MB  "
-          f"({len(imgs)} images + 2 fonts inlined)")
+          f"({len(imgs)} images + 1 font inlined)")
     return 0
 
 
