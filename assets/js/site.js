@@ -216,6 +216,60 @@ if (burger && sheet){
   matchMedia("(min-width:1001px)").addEventListener("change", (e) => { if (e.matches) setSheet(false); });
 }
 
+/* services dropdown: click/keyboard toggle; CSS also opens it on hover */
+const ddBtn = $(".dd__btn");
+if (ddBtn){
+  const dd = ddBtn.closest(".dd");
+  const setDD = (o) => ddBtn.setAttribute("aria-expanded", String(o));
+  ddBtn.addEventListener("click", () => setDD(ddBtn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", (e) => { if (!dd.contains(e.target)) setDD(false); });
+  dd.addEventListener("keydown", (e) => { if (e.key === "Escape"){ setDD(false); ddBtn.focus(); } });
+  $$(".dd__menu a").forEach(a => a.addEventListener("click", () => { setDD(false); ddBtn.blur(); }));
+}
+
+/* rails: one dot per card for services, prev/next for testimonials.
+   Position is read on scroll inside rAF, never on every event. */
+const step = (rail) => {
+  const c = rail.firstElementChild;
+  return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 16) : rail.clientWidth;
+};
+const nearest = (rail) => Math.round(rail.scrollLeft / step(rail));
+
+const svcRail = $("#svcRail"), svcDots = $("#svcDots");
+if (svcRail && svcDots){
+  const cards = [...svcRail.children];
+  cards.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.tabIndex = -1;
+    b.addEventListener("click", () => svcRail.scrollTo({ left: i * step(svcRail) }));
+    svcDots.appendChild(b);
+  });
+  let q = 0;
+  const mark = () => {
+    q = 0;
+    const max = svcRail.scrollWidth - svcRail.clientWidth;
+    const i = svcRail.scrollLeft >= max - 2 ? cards.length - 1 : nearest(svcRail);
+    [...svcDots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+  };
+  svcRail.addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(mark); }, { passive:true });
+  mark();
+}
+
+const tRail = $("#tRail"), tPrev = $("#tPrev"), tNext = $("#tNext");
+if (tRail && tPrev && tNext){
+  tPrev.addEventListener("click", () => tRail.scrollBy({ left: -step(tRail) }));
+  tNext.addEventListener("click", () => tRail.scrollBy({ left:  step(tRail) }));
+  let q = 0;
+  const edges = () => {
+    q = 0;
+    tPrev.disabled = tRail.scrollLeft <= 2;
+    tNext.disabled = tRail.scrollLeft >= tRail.scrollWidth - tRail.clientWidth - 2;
+  };
+  tRail.addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(edges); }, { passive:true });
+  addEventListener("resize", edges, { passive:true });
+  edges();
+}
+
 /* form. This file is shared across pages, so every block guards its own
    elements; the About page has no form and must not throw here. */
 const form = $("#form");
@@ -241,7 +295,7 @@ if (form){
     submit.disabled = true; submit.style.opacity = ".6"; label.textContent = "Sending";
     setTimeout(() => {               // demo only: wire to the real endpoint
       form.reset(); sent.classList.add("on");
-      submit.disabled = false; submit.style.opacity = ""; label.textContent = "Send message";
+      submit.disabled = false; submit.style.opacity = ""; label.textContent = "Send Message";
     }, 800);
   });
 }

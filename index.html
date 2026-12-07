@@ -22,339 +22,243 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M64 192 192 64M88 64h104v104"/></symbol>
 </svg>
 
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="shell nav__in">
-    <a class="nav__logo" href="#top" aria-label="Black Alpha home"><svg viewBox="0 0 1050 100" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></a>
+    <a class="nav__logo" href="/" aria-label="Black Alpha home"><svg viewBox="0 0 1050 100" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></a>
     <nav class="nav__links" aria-label="Primary">
-      <a class="nav__link" href="#services">Services</a>
-      <a class="nav__link" href="#approach">Approach</a>
-      <a class="nav__link" href="/about">About</a>
-      <a class="nav__link" href="#clients">Clients</a>
+      <a class="nav__link" href="/" aria-current="page">Home</a>
+      <a class="nav__link" href="/about">About Us</a>
+      <div class="dd">
+        <button class="nav__link dd__btn" aria-expanded="false" aria-controls="dd-menu">Our Services<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="dd__menu" id="dd-menu"><li><a href="#services">AI Development Services</a></li><li><a href="#services">Branding Consulting</a></li><li><a href="#services">Business Development</a></li><li><a href="#services">Financial Advisory &amp; Consulting</a></li><li><a href="#services">Management Consulting</a></li><li><a href="#services">HR Consulting</a></li><li><a href="#services">Company Incorporation</a></li></ul>
+      </div>
+      <a class="nav__link" href="#contact">Contact Us</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--ghost" href="#services"><span>See services</span></a>
-      <a class="btn" href="#contact"><span>Get Started</span></a>
+      <a class="btn" href="#contact"><span>Get in Touch</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="sheet" id="sheet" inert>
-  <a href="#services">Services</a><a href="#approach">Approach</a>
-  <a href="/about">About</a><a href="#clients">Clients</a>
-  <a class="btn" href="#contact"><span>Get Started</span></a>
+  <a href="/">Home</a><a href="/about">About Us</a>
+  <a href="#services">Our Services</a><a href="#contact">Contact Us</a>
+  <a class="btn" href="#contact"><span>Get in Touch</span></a>
 </div>
 
-<main>
-<!-- ===== HERO : dark, animated, glass ===== -->
-<section class="sec t-dark hero" id="top">
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="sec t-dark hero hero--home" id="top">
   <div class="hero__bg" aria-hidden="true">
     <img class="hero__art" src="assets/img/hero-glass-a-1400.webp"
          srcset="assets/img/hero-glass-a-800.webp 800w, assets/img/hero-glass-a-1400.webp 1400w, assets/img/hero-glass-a-2688.webp 2688w"
          sizes="100vw" width="2688" height="1520" fetchpriority="high" decoding="async" alt="">
   </div>
-
   <div class="shell hero__in">
     <div class="hero__top">
-      <span class="label rv">Business and growth consultancy</span>
-      <h1 class="h1 rv" style="--d:60ms">Make strategy <span class="thin">move.</span></h1>
-      <p class="lede hero__lede rv" style="--d:120ms">A strategic partner for businesses ready to move forward. We connect strategy, people, finance, brand and technology, then stay to turn the plan into progress.</p>
-      <div class="hero__acts rv" style="--d:180ms">
+      <h1 class="h1 hero__h rv">Smart Advisory.<br><span class="thin">Real Results.</span></h1>
+      <div class="hero__acts rv" style="--d:120ms">
         <a class="btn" href="#contact">Get Started<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--glass" href="#services">See services</a>
       </div>
-    </div>
-  </div>
-
-  <div class="shell hero__foot">
-    <ul class="chips rv" style="--d:240ms">
-      <li><a href="#services">Management Consulting</a></li>
-      <li><a href="#services">Financial Advisory</a></li>
-      <li><a href="#services">AI Development</a></li>
-      <li><a href="#services">Company Incorporation</a></li>
-      <li><a href="#services">HR Consulting</a></li>
-      <li><a href="#services">Brand Strategy</a></li>
-      <li><a href="#services">Business Development</a></li>
-    </ul>
-    <div class="hcards rv" style="--d:300ms">
-      <article class="hcard g">
-        <span class="hcard__n">01</span>
-        <img src="assets/img/u-advisory.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
-        <span><b>Seven practices</b><span>One team, research to execution</span></span>
-      </article>
-      <article class="hcard g">
-        <span class="hcard__n">02</span>
-        <img src="assets/img/u-dubai-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
-        <span><b>Dubai based</b><span>UAE, GCC and international</span></span>
-      </article>
+      <div class="hero__rule rv" style="--d:200ms" aria-hidden="true"><i></i></div>
     </div>
   </div>
 </section>
 
-<!-- ===== CREDENTIALS : light ===== -->
-<section class="sec t-light creds">
-  <div class="shell creds__in">
-    <div class="rv"><b>Integrated expertise</b><span>Corporate, commercial, financial, organisational, brand and technology under one roof.</span></div>
-    <div class="rv" style="--d:60ms"><b>Tailored thinking</b><span>Built around your objectives, challenges and market, never a template.</span></div>
-    <div class="rv" style="--d:120ms"><b>Research-driven decisions</b><span>Market intelligence and evidence set the direction.</span></div>
-    <div class="rv" style="--d:180ms"><b>Execution-oriented</b><span>We stay past the recommendation, through implementation.</span></div>
-    <div class="rv" style="--d:240ms"><b>Sustainable growth</b><span>Long-term value, resilience and measurable progress.</span></div>
-  </div>
-</section>
-
-<!-- ===== SERVICES : light ===== -->
+<!-- ===== SERVICES : light, carousel ===== -->
 <section class="sec t-light pad sec--defer" id="services">
   <div class="shell">
-    <div class="sechead">
-      <span class="label rv">One strategic partner</span>
-      <h2 class="h2 rv" style="--d:60ms">Our Services</h2>
-      <p class="lede rv" style="--d:120ms">A connected approach to business growth. Seven practices that understand how strategy, people, finance, market position and technology shape one another.</p>
+    <div class="shead">
+      <h2 class="h2 rv">Our<br>Services</h2>
+      <p class="shead__lede rv" style="--d:80ms">Integrated advisory solutions designed to guide your business from foundation to long-term growth.</p>
     </div>
-
-    <div class="bento">
-      <a class="cell cell--xl cell--photo rv" href="#ai">
-        <img src="assets/img/u-tech.webp" width="1200" height="800" loading="lazy" alt="">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body">
-          <h3 class="h3">AI Development Services</h3>
-          <p>We turn everyday operational friction into automated, data-driven workflows. Business first, so the AI you deploy moves the numbers that matter.</p>
-        </div>
-      </a>
-
-      <article class="cell cell--wide cell--ink rv" style="--d:60ms">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">Management Consulting</h3><p>Strategy, feasibility studies, operations and org design. Hands-on work, not slide decks.</p></div>
-      </article>
-
-      <article class="cell rv" style="--d:120ms">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">Financial Advisory</h3><p>Planning, valuations, cost optimisation and restructuring.</p></div>
-      </article>
-
-      <article class="cell rv" style="--d:180ms">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">Company Incorporation</h3><p>Mainland, free zone, offshore and GCC expansion.</p></div>
-      </article>
-
-      <article class="cell cell--photo rv">
-        <img src="assets/img/u-meeting.webp" width="1200" height="801" loading="lazy" alt="">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">HR Consulting</h3><p>Hiring, performance, payroll and compliance.</p></div>
-      </article>
-
-      <article class="cell rv" style="--d:60ms">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">Branding Consulting</h3><p>Positioning, naming, identity and brand architecture.</p></div>
-      </article>
-
-      <article class="cell cell--wide cell--lime rv" style="--d:120ms">
-        <div class="cell__top"><span class="cell__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
-        <div class="cell__body"><h3 class="h3">Business Development</h3><p>Market entry, go-to-market, partnerships and investor readiness across the UAE and GCC.</p></div>
-      </article>
+  </div>
+  <div class="shell shell--bleed">
+    <div class="rail" id="svcRail" tabindex="0" aria-label="Our services">
+        <article class="svc">
+          <div class="svc__top"><h3>AI Development Services</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>We help businesses across Dubai and the UAE turn everyday operational friction into automated, data-driven workflows. We start from what you are trying to achieve before a single line of code is written, so the AI you deploy actually moves the numbers that matter.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Branding Consulting</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>We are a brand consultancy, but we are not just here to make things look pretty. Our work starts with strategy: positioning, naming, identity, brand architecture if you manage multiple brands, and making sure your customer experience matches what your brand promises. We also run rebrands, audits and market research, always tied back to real business results.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Business Development</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>If you are growing in the UAE or GCC, we help you do it properly. Market entry strategy, go-to-market planning, partnerships and channel development, and investor readiness if you are raising funds. It is a structured programme, not one-off advice, and we are particularly good at helping startups and SMEs find their footing.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Financial Advisory &amp; Consulting</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>We work with businesses, family offices and HNWIs on the financial side: performance analysis, financial planning, investment advisory, valuations, cost optimisation, restructuring and risk management. We are comfortable bridging corporate finance and personal wealth, which matters when an owner's finances and the company's are closely linked.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Management Consulting</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Strategy, feasibility studies, operations and organisational design. Hands-on work alongside your leadership team rather than slide decks, so the plan holds up when it meets day-to-day reality.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>HR Consulting</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Hiring, performance frameworks, payroll and compliance. We build the people side of the business so it scales with you, from the first hires to a structured organisation.</p>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Company Incorporation</h3><span class="svc__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+          <p>Mainland, free zone and offshore setup, licensing, approvals and banking, plus wider GCC expansion. We choose the right jurisdiction with you and run the process end to end.</p>
+        </article>
     </div>
+    <div class="dots" id="svcDots" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ===== AI DEVELOPMENT : featured, live node graph ===== -->
-<section class="sec t-dark ai pad sec--defer" id="ai">
-  <canvas class="ai__canvas" id="aiCanvas" aria-hidden="true"></canvas>
-  <div class="shell ai__in">
-    <div class="ai__head">
-      <div>
-        <span class="label rv">AI development</span>
-        <h2 class="h2 rv" style="--d:60ms">AI solutions that move business forward.</h2>
-        <div class="ai__meter rv" style="--d:200ms">
-          <span class="ai__dot" aria-hidden="true"></span>
-          <span>Smart advisory. Real results.</span>
-        </div>
-      </div>
-      <p class="lede ai__lede rv" style="--d:120ms">We help businesses across Dubai and the UAE turn everyday operational friction into automated, data-driven workflows. We understand what you are trying to achieve before a single line of code is written, so the AI you deploy actually moves the numbers that matter.</p>
-    </div>
-
-    <div class="ai__grid">
-      <article class="ai__card rv" data-spot>
-        <i>01</i><b>Workflow automation</b>
-        <span>The repetitive work your team does by hand, handed to a system that does not tire.</span>
-      </article>
-      <article class="ai__card rv" style="--d:70ms" data-spot>
-        <i>02</i><b>Data-driven decisions</b>
-        <span>Workflows that read your own operational data rather than guessing at it.</span>
-      </article>
-      <article class="ai__card rv" style="--d:140ms" data-spot>
-        <i>03</i><b>Business-first scoping</b>
-        <span>We start from the outcome you need, not from the model we would like to use.</span>
-      </article>
-      <article class="ai__card rv" style="--d:210ms" data-spot>
-        <i>04</i><b>Measured impact</b>
-        <span>Every deployment is tied back to a number you already care about.</span>
-      </article>
-    </div>
-
-    <div class="ai__acts rv" style="--d:260ms">
-      <a class="btn" href="#contact">Talk to us about AI<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="#services">See all services</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== THE BLACK ALPHA APPROACH : dark, expanding panels ===== -->
+<!-- ===== WHY CLIENTS TRUST US : dark ===== -->
 <section class="sec t-dark pad sec--defer" id="approach">
   <div class="shell">
-    <div class="sechead">
-      <span class="label rv">The Black Alpha approach</span>
-      <h2 class="h2 rv" style="--d:60ms">Strategy that doesn't stop at the presentation</h2>
-      <p class="lede rv" style="--d:120ms">Real value is created when ideas become action and results. Every engagement moves through four stages. Select one to read it.</p>
+    <div class="shead">
+      <h2 class="h2 rv">Why Clients<br>Trust Us?</h2>
+      <p class="shead__lede rv" style="--d:80ms">Clients choose us because we are not only experts, but also invested in their success at every stage.</p>
     </div>
-
-    <div class="panels rv" id="panels" role="tablist" aria-label="The Black Alpha approach">
-      <button class="panel" role="tab" aria-expanded="true">
-        <span class="panel__img"><img src="assets/img/u-advisory.webp" width="1200" height="800" loading="lazy" alt=""></span>
-        <span class="panel__in">
-          <span class="panel__n">01</span>
-          <h3>Discover</h3>
-          <p>Understand the business, its objectives, challenges, market and current capabilities. Research, assessment and consultation surface the real issues and opportunities.</p>
-        </span>
-      </button>
-      <button class="panel" role="tab" aria-expanded="false">
-        <span class="panel__img"><img src="assets/img/u-strategy.webp" width="1200" height="800" loading="lazy" alt=""></span>
-        <span class="panel__in">
-          <span class="panel__n">02</span>
-          <h3>Strategise</h3>
-          <p>Translate insight into a clear direction: tailored recommendations, defined priorities, set objectives and the resources required to reach them.</p>
-        </span>
-      </button>
-      <button class="panel" role="tab" aria-expanded="false">
-        <span class="panel__img"><img src="assets/img/u-partnership.webp" width="1200" height="800" loading="lazy" alt=""></span>
-        <span class="panel__in">
-          <span class="panel__n">03</span>
-          <h3>Implement</h3>
-          <p>Turn the strategy into action through structured execution, coordination and practical support, working alongside your team.</p>
-        </span>
-      </button>
-      <button class="panel" role="tab" aria-expanded="false">
-        <span class="panel__img"><img src="assets/img/u-meeting.webp" width="1200" height="801" loading="lazy" alt=""></span>
-        <span class="panel__in">
-          <span class="panel__n">04</span>
-          <h3>Optimise</h3>
-          <p>Monitor performance, evaluate outcomes and keep the business aligned as markets, technologies and needs evolve.</p>
-        </span>
-      </button>
+    <div class="trust">
+      <figure class="trust__item rv" style="--d:0ms">
+        <span class="trust__img"><img src="assets/img/home-trust-01.webp" width="300" height="386" loading="lazy" decoding="async" alt=""></span>
+        <figcaption><b>Tailored Solutions</b><span>Each business is different, and we customise strategies that fit your needs.</span></figcaption>
+      </figure>
+      <figure class="trust__item rv" style="--d:70ms">
+        <span class="trust__img"><img src="assets/img/home-trust-02.webp" width="300" height="386" loading="lazy" decoding="async" alt=""></span>
+        <figcaption><b>End-to-End Support</b><span>From planning to execution, we stay with you at every step.</span></figcaption>
+      </figure>
+      <figure class="trust__item rv" style="--d:140ms">
+        <span class="trust__img"><img src="assets/img/home-trust-03.webp" width="300" height="386" loading="lazy" decoding="async" alt=""></span>
+        <figcaption><b>Results That Last</b><span>We focus on sustainable growth, not short-term fixes.</span></figcaption>
+      </figure>
+      <figure class="trust__item rv" style="--d:210ms">
+        <span class="trust__img"><img src="assets/img/home-trust-04.webp" width="300" height="386" loading="lazy" decoding="async" alt=""></span>
+        <figcaption><b>Proven Experience</b><span>We have built businesses of all sizes and helped others grow and succeed.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ===== EVOLUTION : light, aligned quote + facts ===== -->
-<section class="sec t-grey pad sec--defer" id="about">
-  <div class="shell evo">
-    <div>
-      <span class="label rv">Our perspective</span>
-      <p class="evo__q rv" style="--d:60ms">Knowing where to go matters as much as knowing how to get there. <em>We turn business potential into progress.</em></p>
-      <p class="lede rv" style="--d:120ms">Every organisation faces moments that define its future: entering a new market, restructuring operations, strengthening a brand, embracing new technology. Sustainable success is not about chasing every opportunity. It is about making the right decisions, building on the right foundations and executing with purpose.</p>
-      <div class="evo__by rv" style="--d:180ms">
-        <svg viewBox="0 0 1050 100" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg>
-        <span>Dubai, United Arab Emirates</span>
-      </div>
+<!-- ===== EVOLUTION / PULSE / WAY FORWARD ===== -->
+<section class="sec t-light story2--soft pad sec--defer story2" id="about">
+  <div class="shell story2__in">
+    <div class="story2__side">
+      <h2 class="h2 rv">Our Evolution</h2>
+      <p class="story2__cap rv" style="--d:80ms">Years of experience yield leaders. Our years of experience yielded Black Alpha.</p>
     </div>
-    <dl class="evo__facts rv" style="--d:100ms">
-      <div><dt class="mono">07</dt><dd><b>Advisory practices</b>Management, finance, brand, people, incorporation, business development and AI.</dd></div>
-      <div><dt class="mono">04</dt><dd><b>Incorporation routes</b>Mainland, free zone, offshore and wider GCC expansion.</dd></div>
-      <div><dt class="mono">03</dt><dd><b>Markets served</b>United Arab Emirates, the GCC and international clients.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ===== REGIONAL BAND : dark ===== -->
-<section class="sec t-dark band sec--defer">
-  <span class="band__fig"><img src="assets/img/u-dubai-1400.webp"
-      srcset="assets/img/u-dubai-800.webp 800w, assets/img/u-dubai-1400.webp 1400w, assets/img/u-dubai.webp 2000w"
-      sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Dubai skyline at dusk"></span>
-  <div class="shell band__in">
-    <span class="label rv">Where we work</span>
-    <h2 class="h2 rv" style="--d:60ms; max-width:16ch; margin-top:16px">Built for the way business runs here.</h2>
-    <div class="band__grid">
-      <div class="rv" style="--d:120ms"><b>United Arab Emirates</b><span>Mainland and free zone setup, licensing, approvals and banking.</span></div>
-      <div class="rv" style="--d:180ms"><b>Wider GCC</b><span>Market entry, go-to-market planning and channel development.</span></div>
-      <div class="rv" style="--d:240ms"><b>International</b><span>Offshore structures and cross-border expansion support.</span></div>
+    <div class="story2__main">
+      <p class="story2__body rv" style="--d:60ms">Black Alpha guides businesses toward lasting success through expert strategy and execution. Built on real market experience, we understand volatility from the inside out. With research-driven insight and proven results, we don't just advise. We lead with impact.</p>
+        <figure class="story2__fig rv" style="--d:120ms"><img src="assets/img/business-professionals-with-data-visualization-overlay.webp" width="821" height="687" loading="lazy" decoding="async" alt="Professionals walking past a data visualisation overlay"></figure>
     </div>
   </div>
 </section>
 
-<!-- ===== CLIENTS : light ===== -->
+<section class="sec t-grey pad sec--defer story2" id="pulse">
+  <div class="shell story2__in">
+    <div class="story2__side">
+      <h2 class="h2 rv">The Pulse of<br>Black Alpha</h2>
+      <p class="story2__cap rv" style="--d:80ms">Guided by our mission, we turn ambition into structured growth and long-term performance.</p>
+    </div>
+    <div class="story2__main">
+      <p class="story2__body rv" style="--d:60ms">To stay close to you. We tune ourselves to understand your needs and turn them into the pillars of your growth.</p>
+        <figure class="story2__fig rv" style="--d:120ms"><img src="assets/img/consultant-working-on-a-laptop-with-business-growth-analytics-overlay.webp" width="821" height="687" loading="lazy" decoding="async" alt="A consultant reviewing growth analytics on a laptop"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-dark pad sec--defer story2" id="forward">
+  <div class="shell story2__in">
+    <div class="story2__side">
+      <h2 class="h2 rv">The Way<br>Forward</h2>
+      <p class="story2__cap rv" style="--d:80ms">We combine strategic vision with practical execution to create sustainable competitive advantage.</p>
+    </div>
+    <div class="story2__main">
+      <p class="story2__body rv" style="--d:60ms">To support businesses not only to perform, but to <em>outperform.</em> To turn every step ahead into lasting progress.</p>
+        <figure class="story2__fig rv" style="--d:120ms"><img src="assets/img/professional-standing-between-modern-buildings-symbolizing-business-growth.webp" width="821" height="687" loading="lazy" decoding="async" alt="A professional standing between modern office towers"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS : light, carousel ===== -->
 <section class="sec t-light pad sec--defer" id="clients">
-  <div class="shell">
-    <div class="sechead">
-      <span class="label rv">Client feedback</span>
-      <h2 class="h2 rv" style="--d:60ms">Clients who trusted us</h2>
+  <div class="shell clients">
+    <div class="clients__side">
+      <h2 class="h2 rv">Clients who<br>trusted us</h2>
+      <div class="clients__nav rv" style="--d:80ms">
+        <button class="arrowbtn" id="tPrev" aria-label="Previous testimonial"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button class="arrowbtn" id="tNext" aria-label="Next testimonial"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-left"/></svg></button>
+      </div>
     </div>
-    <div class="quotes">
-      <figure class="quote rv"><blockquote>"Black Alpha brought clarity to our expansion strategy when the stakes were high. Their insights were practical and immediately actionable."</blockquote>
-        <figcaption><span class="av">MH</span><span><b>Michael Harrington</b><span class="small">Chief Executive Officer</span></span></figcaption></figure>
-      <figure class="quote rv" style="--d:60ms"><blockquote>"They translated complex challenges into a clear roadmap. Execution improved across departments, and performance followed."</blockquote>
-        <figcaption><span class="av">LC</span><span><b>Laura Chen</b><span class="small">Chief Operating Officer</span></span></figcaption></figure>
-      <figure class="quote rv" style="--d:120ms"><blockquote>"Their team demonstrated a deep understanding of regional market dynamics and operational realities."</blockquote>
-        <figcaption><span class="av">AM</span><span><b>Dr. Ahmed Al Mansoori</b><span class="small">Managing Director</span></span></figcaption></figure>
-      <figure class="quote rv" style="--d:180ms"><blockquote>"In consulting, credibility comes from understanding both numbers and reality. Black Alpha delivered on both."</blockquote>
-        <figcaption><span class="av">SM</span><span><b>Sofia Martínez</b><span class="small">Founder and Executive Chair</span></span></figcaption></figure>
+    <div class="rail rail--t" id="tRail" tabindex="0" aria-label="Client testimonials">
+        <figure class="tcard">
+          <figcaption><b>Laura Chen</b><span>Chief Operating Officer</span></figcaption>
+          <blockquote>&ldquo;What impressed me most was their ability to translate complex challenges into a clear roadmap. Execution improved across departments, and performance followed.&rdquo;</blockquote>
+        </figure>
+        <figure class="tcard">
+          <figcaption><b>Dr. Ahmed Al Mansoori</b><span>Managing Director</span></figcaption>
+          <blockquote>&ldquo;Their team demonstrated a deep understanding of regional market dynamics and operational realities.&rdquo;</blockquote>
+        </figure>
+        <figure class="tcard">
+          <figcaption><b>Sofia Martínez</b><span>Founder &amp; Executive Chair</span></figcaption>
+          <blockquote>&ldquo;In consulting, credibility comes from understanding both numbers and reality. Black Alpha delivered on both.&rdquo;</blockquote>
+        </figure>
+        <figure class="tcard">
+          <figcaption><b>Michael Harrington</b><span>Chief Executive Officer</span></figcaption>
+          <blockquote>&ldquo;Black Alpha brought clarity to our expansion strategy when the stakes were high. Their insights were practical and immediately actionable.&rdquo;</blockquote>
+        </figure>
     </div>
   </div>
 </section>
 
-<!-- ===== CONTACT : dark ===== -->
-<section class="sec t-dark pad sec--defer" id="contact">
-  <div class="shell contact">
-    <div class="reach">
-      <span class="label rv">Get in touch</span>
-      <h2 class="h2 rv" style="--d:60ms">Get a free consultation</h2>
-      <p class="lede rv" style="--d:120ms">Tell us where the business is stuck. We will come back with a view, not a brochure.</p>
-      <a class="mail rv" style="--d:180ms" href="mailto:info@blackalphaglobal.com">info@blackalphaglobal.com <svg style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <div class="facts rv" style="--d:240ms">
-        <div><span>Coverage</span><span>UAE, GCC, international</span></div>
-        <div><span>Practices</span><span class="mono">07</span></div>
-        <div><span>Typical clients</span><span>SMEs and family businesses</span></div>
-      </div>
-    </div>
-    <form class="form rv" style="--d:100ms" id="form" novalidate>
+<!-- ===== CONTACT : striped dark ground, white form ===== -->
+<section class="sec t-dark consult sec--defer" id="contact">
+  <div class="consult__bg" aria-hidden="true"></div>
+  <div class="shell consult__in">
+    <form class="cform t-light rv" id="form" novalidate>
+      <h2 class="cform__h">Get a Free Consultation</h2>
       <div class="row">
-        <div class="field"><label for="f-name">Full name</label><input id="f-name" required placeholder="Your name"><span class="err">Please enter your name.</span></div>
-        <div class="field"><label for="f-co">Company name</label><input id="f-co" required placeholder="Your company"><span class="err">Please enter your company.</span></div>
+        <div class="field"><label for="f-name">Full Name*</label><input id="f-name" required placeholder="Enter your full name" autocomplete="name"><span class="err">Please enter your name.</span></div>
+        <div class="field"><label for="f-co">Company Name*</label><input id="f-co" required placeholder="Enter your company name" autocomplete="organization"><span class="err">Please enter your company.</span></div>
       </div>
       <div class="row">
-        <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" required placeholder="you@company.com"><span class="err">Please enter a valid email address.</span></div>
-        <div class="field"><label for="f-tel">Phone or WhatsApp</label><input id="f-tel" type="tel" required placeholder="+971 50 000 0000"><span class="err">Please enter a valid phone number.</span></div>
+        <div class="field"><label for="f-mail">Email*</label><input id="f-mail" type="email" required placeholder="Enter your email" autocomplete="email"><span class="err">Please enter a valid email address.</span></div>
+        <div class="row row--tel">
+          <div class="field"><label for="f-code">Code*</label><select id="f-code" required><option>+971</option><option>+966</option><option>+974</option><option>+973</option><option>+968</option><option>+965</option><option>+44</option><option>+1</option><option>+91</option></select><span class="err">Select a code.</span></div>
+          <div class="field"><label for="f-tel">Phone/WhatsApp*</label><input id="f-tel" type="tel" required placeholder="Enter your phone number" autocomplete="tel-national"><span class="err">Please enter a valid phone number.</span></div>
+        </div>
       </div>
       <div class="row">
-        <div class="field"><label for="f-loc">Location</label><select id="f-loc" required><option value="">Select</option><option>UAE</option><option>GCC</option><option>International</option></select><span class="err">Please select a location.</span></div>
-        <div class="field"><label for="f-svc">Service</label><select id="f-svc" required><option value="">Select a service</option><option>AI Development Services</option><option>HR Consulting</option><option>Company Incorporation</option><option>Branding Consulting</option><option>Business Development</option><option>Financial Advisory &amp; Consulting</option><option>Management Consulting</option></select><span class="err">Please select a service.</span></div>
+        <div class="field"><label for="f-loc">Location | UAE | GCC | International*</label><select id="f-loc" required><option value="">Select your location</option><option>UAE</option><option>GCC</option><option>International</option></select><span class="err">Please select a location.</span></div>
+        <div class="field"><label for="f-svc">Service*</label><select id="f-svc" required><option value="">Select a service</option><option>AI Development Services</option><option>Branding Consulting</option><option>Business Development</option><option>Financial Advisory &amp; Consulting</option><option>Management Consulting</option><option>HR Consulting</option><option>Company Incorporation</option></select><span class="err">Please select a service.</span></div>
       </div>
-      <div class="field"><label for="f-msg">Your message</label><span class="hint">A sentence on the situation is enough to start.</span>
-        <textarea id="f-msg" required placeholder="What are you working on?"></textarea><span class="err">Please add a short message.</span></div>
-      <button class="btn" type="submit" id="submit" style="justify-content:center"><span id="submitLabel">Send message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p class="note">All fields are required. We reply within one business day.</p>
+      <div class="field"><label for="f-msg">Your Message*</label>
+        <textarea id="f-msg" required placeholder="Enter your message"></textarea><span class="err">Please add a short message.</span></div>
+      <button class="btn cform__send" type="submit" id="submit"><span id="submitLabel">Send Message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <div class="sent" id="sent" role="status">Thank you for contacting us. We will reach out to you shortly.</div>
     </form>
   </div>
 </section>
 </main>
 
-<footer class="sec t-dark">
-  <div class="shell foot">
-    <div class="foot__grid">
-      <div>
-        <div class="foot__logo"><svg viewBox="0 0 1050 100" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></div>
-        <span class="foot__tag">Make Strategy Move</span>
-        <p class="small" style="max-width:34ch">Business and growth consultancy. We turn business potential into progress.</p>
-      </div>
-      <div><h4>Links</h4><ul><li><a href="/about">About us</a></li><li><a href="#services">Our services</a></li><li><a href="#contact">Contact us</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="#services">AI Development</a></li><li><a href="#services">HR Consulting</a></li><li><a href="#services">Brand Consulting</a></li><li><a href="#services">Management Consulting</a></li></ul></div>
-      <div><h4>Reach out</h4><ul><li><a href="mailto:info@blackalphaglobal.com">info@blackalphaglobal.com</a></li><li><a href="#services">Business Development</a></li><li><a href="#services">Company Incorporation</a></li><li><a href="#services">Financial Advisory</a></li></ul></div>
+<footer class="sec t-light foot2">
+  <div class="shell foot2__grid">
+    <div class="foot2__brand">
+      <a href="/" class="foot__logo" aria-label="Black Alpha home"><svg viewBox="0 0 1050 100" role="img" aria-label="Black Alpha"><use href="#wordmark"/></svg></a>
+      <span class="foot__tag">Make Strategy Move</span>
     </div>
-    <div class="foot__bar"><span>&copy;2026 Black Alpha. All rights reserved.</span><span>Dubai, United Arab Emirates</span></div>
+    <div><h4>Links</h4><ul><li><a href="/about">About Us</a></li><li><a href="#services">Our Services</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="#services">AI Development Services</a></li><li><a href="#services">Branding Consulting</a></li><li><a href="#services">Business Development</a></li><li><a href="#services">Financial Advisory &amp; Consulting</a></li><li><a href="#services">Management Consulting</a></li><li><a href="#services">HR Consulting</a></li><li><a href="#services">Company Incorporation</a></li></ul></div>
+    <div><h4>Reach Out to Us</h4>
+      <p class="small">Interested in our services? Let us talk.<br><a class="foot2__mail" href="mailto:info@blackalphaglobal.com">info@blackalphaglobal.com</a></p>
+      <a class="btn foot2__btn" href="#contact"><span>Send Message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
+  <div class="foot2__bar">&copy;2026 BlackAlpha. All rights reserved.</div>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 1050 100"><path fill="currentColor" fill-rule="evenodd" d="M982.0 2.3L979.3 7.3L979.0 9.0L977.0 12.3L975.0 17.3L973.0 20.7L972.0 23.7L970.0 27.0L970.0 28.0L968.0 31.3L965.7 37.0L963.0 41.7L963.0 42.7L961.0 46.0L961.0 47.0L954.0 60.7L954.0 61.7L952.0 65.0L952.0 66.0L945.0 79.7L944.0 82.7L943.0 84.0L942.0 87.0L940.0 90.3L937.0 97.3L937.3 97.7L938.3 97.3L956.3 97.3L957.0 97.7L957.7 97.3L958.7 96.0L958.7 95.0L959.7 93.7L959.7 92.7L962.7 87.0L967.7 75.3L968.7 74.7L969.3 75.0L1016.3 75.0L1017.0 74.7L1018.0 75.3L1022.0 84.3L1023.0 85.7L1025.0 91.0L1028.7 97.7L1029.3 97.3L1048.3 97.3L1049.3 97.7L1049.7 97.0L1046.7 90.3L1044.7 87.0L1043.7 84.0L1041.7 80.7L1041.7 79.7L1034.7 66.0L1033.7 63.0L1031.7 59.7L1031.7 58.7L1024.7 45.0L1024.3 43.3L1014.7 24.0L1014.7 23.0L1012.7 19.7L1011.7 16.7L1009.7 13.3L1004.7 2.3L1004.0 2.0L1003.3 2.3L983.3 2.3L983.0 2.0ZM993.0 20.0L994.0 20.7L994.3 22.3L999.0 31.7L999.0 32.7L1000.0 34.0L1000.0 35.0L1001.7 37.7L1004.0 43.7L1005.0 45.0L1005.0 46.0L1006.0 47.3L1010.0 57.0L1011.0 58.3L1010.0 59.7L1009.3 59.3L977.0 59.3L976.7 59.7L975.0 59.0L975.7 56.7L980.7 46.7L980.7 45.7L982.7 42.3L986.7 32.7L991.3 23.3L991.7 21.7ZM832.3 2.3L832.0 3.7L832.3 4.0L832.3 95.7L832.0 96.0L832.3 97.3L833.7 97.7L834.0 97.3L850.3 97.3L850.7 97.7L852.0 97.3L852.3 96.3L852.3 59.3L852.0 58.7L852.3 57.3L853.7 56.7L854.0 57.0L907.3 57.0L907.7 57.3L907.7 96.3L908.0 97.3L908.7 97.7L909.3 97.3L926.3 97.3L926.7 97.7L927.7 97.3L928.0 96.3L928.0 3.3L927.7 2.3L927.0 2.0L926.3 2.3L909.3 2.3L909.0 2.0L908.0 2.3L907.7 3.3L907.7 37.7L908.0 38.0L907.3 39.3L906.0 39.7L905.3 39.3L854.3 39.3L854.0 39.7L852.7 39.3L852.0 38.0L852.3 37.3L852.3 3.3L852.0 2.3L851.0 2.0L850.3 2.3L834.0 2.3L833.7 2.0ZM809.7 9.0L804.0 6.0L799.3 4.3L787.3 2.3L785.7 2.7L784.0 2.0L783.7 2.3L735.0 2.3L734.7 2.0L733.3 2.3L733.0 3.7L733.3 4.0L733.3 95.7L733.0 96.0L733.3 97.3L734.7 97.7L735.0 97.3L751.3 97.3L751.7 97.7L752.7 97.3L753.0 96.3L753.0 66.3L752.7 65.7L753.3 64.7L754.3 64.3L783.3 64.3L784.0 64.7L785.7 64.0L787.3 64.3L789.7 63.7L793.0 63.7L804.0 60.7L811.3 56.3L814.7 53.0L817.3 49.3L819.7 43.7L819.7 42.0L820.7 39.0L820.7 33.7L821.0 33.3L820.7 27.7L819.7 23.0L817.3 17.3L813.7 12.3ZM799.0 25.3L800.7 30.7L800.3 31.0L800.7 34.0L800.0 38.7L798.0 42.3L795.3 45.0L792.0 47.0L791.0 47.0L789.0 48.0L782.0 49.0L753.3 49.0L752.7 48.0L753.0 47.3L753.0 18.3L753.3 18.0L781.7 18.0L782.0 17.7L783.3 18.3L789.0 18.7L794.7 21.0ZM643.0 2.3L643.0 97.3L643.7 97.7L644.3 97.3L715.3 97.3L715.7 97.7L716.7 97.3L718.7 94.0L723.7 82.7L724.7 81.7L724.3 81.0L664.0 81.0L663.0 80.0L663.3 79.3L663.3 3.3L663.0 2.3L662.0 2.0L661.3 2.3L644.3 2.3L644.0 2.0ZM568.3 2.3L566.0 7.0L566.0 8.0L559.0 21.7L556.0 29.0L547.3 46.3L547.0 48.0L538.0 66.0L538.0 67.0L531.0 80.7L531.0 81.7L524.0 95.7L523.7 97.3L524.7 97.7L525.3 97.3L539.3 97.3L539.7 97.0L540.3 97.3L548.0 95.7L562.0 89.7L567.7 86.7L571.0 85.7L572.3 84.7L582.0 80.7L587.7 77.7L588.7 77.7L594.7 74.7L597.0 74.3L600.0 74.7L602.3 75.7L605.3 78.3L607.0 81.0L608.0 84.0L610.7 88.7L614.3 97.0L615.7 97.7L616.3 97.3L626.7 97.3L627.0 97.7L630.0 96.7L631.7 95.3L632.7 93.3L632.7 89.3L630.7 86.0L630.3 84.3L628.7 81.7L627.7 78.7L620.7 65.0L620.7 64.0L618.7 60.7L617.7 57.7L615.7 54.3L613.3 48.7L610.7 44.0L610.7 43.0L608.7 39.7L608.7 38.7L600.7 23.0L600.7 22.0L598.7 18.7L598.7 17.7L596.0 13.0L593.7 7.3L590.7 4.0L587.0 2.3L570.3 2.3L570.0 2.0ZM580.0 20.0L582.0 23.3L584.3 29.3L585.0 30.0L586.0 33.0L587.0 34.3L589.3 40.3L590.0 41.0L591.0 44.0L592.0 45.3L597.0 56.7L596.0 57.3L593.3 57.3L592.0 58.0L590.0 58.0L589.0 58.7L587.0 59.0L583.3 61.0L578.0 63.0L576.7 64.0L575.7 64.0L570.0 67.0L568.3 67.3L563.3 70.0L560.3 71.0L559.0 72.0L558.0 72.0L556.7 73.0L554.3 73.7L554.0 73.0L555.7 69.3L557.7 66.0L558.7 63.0L560.7 59.7L560.7 58.7L562.7 55.3L565.0 49.7L567.7 45.0L567.7 44.0L569.7 40.7L569.7 39.7L571.7 36.3L574.0 30.7L576.7 26.0L576.7 25.0L578.7 21.7L578.7 20.7ZM418.3 2.3L418.0 3.7L418.3 4.0L418.3 95.7L418.0 96.0L418.3 97.3L419.7 97.7L420.0 97.3L436.7 97.3L437.0 97.7L438.3 97.3L438.7 96.0L438.3 95.7L438.3 66.3L438.7 65.3L456.0 50.7L456.7 50.7L472.0 70.3L474.0 72.3L482.0 83.0L493.7 97.3L494.7 97.7L495.3 97.3L515.3 97.3L516.3 97.7L516.7 97.3L516.7 96.3L471.3 39.3L471.3 38.3L501.3 12.7L504.3 9.7L508.3 6.7L512.7 2.7L512.3 2.0L511.3 2.3L489.0 2.3L439.3 44.3L438.3 43.3L438.3 4.0L438.7 3.7L438.3 2.3L437.0 2.0L436.7 2.3L420.0 2.3L419.7 2.0ZM234.7 2.0L233.3 3.7L230.7 10.0L228.0 14.7L228.0 15.7L226.0 19.0L226.0 20.0L219.0 33.7L219.0 34.7L217.0 38.0L216.0 41.0L208.0 57.0L208.0 58.0L205.0 63.3L203.0 68.3L199.0 76.0L198.0 79.0L192.0 90.7L191.0 93.7L189.3 96.3L189.3 97.3L189.7 97.7L190.0 97.3L208.3 97.3L209.0 97.7L210.3 97.0L211.7 93.3L212.7 92.0L212.7 91.0L213.7 89.7L213.7 88.7L216.7 83.0L218.7 77.7L220.3 75.0L268.3 75.0L269.0 74.7L271.0 76.7L272.0 78.7L272.0 79.7L273.0 81.0L274.0 84.0L275.0 85.3L280.3 97.3L281.7 97.7L282.3 97.3L300.3 97.3L301.3 97.7L301.7 96.3L297.7 88.7L297.7 87.7L290.7 74.0L290.3 72.3L288.7 69.7L287.7 66.7L280.7 53.0L280.7 52.0L270.7 32.0L270.7 31.0L268.7 27.7L268.7 26.7L265.7 21.3L257.0 2.7L256.0 2.0L255.3 2.3L235.3 2.3ZM245.3 19.7L248.0 24.7L252.0 34.3L253.0 35.7L254.0 39.0L258.0 46.7L259.0 50.0L263.0 57.7L263.0 59.0L262.0 59.7L261.3 59.3L229.3 59.3L228.7 59.7L227.3 58.7L232.7 46.3L233.7 45.0L235.7 39.7L240.3 30.3L240.7 28.7ZM105.0 2.3L104.7 3.3L104.7 96.3L105.0 97.3L105.7 97.7L106.3 97.3L177.7 97.3L178.0 97.7L186.3 81.3L186.0 81.0L125.3 81.0L124.7 80.3L124.7 2.3L124.0 2.0L123.3 2.3L106.3 2.3L106.0 2.0ZM0.0 2.3L0.0 97.3L0.7 97.7L1.3 97.3L54.3 97.3L54.7 97.0L56.3 97.3L64.0 96.3L71.7 94.3L77.7 91.7L82.0 88.7L85.7 84.7L88.7 79.0L90.0 72.3L89.7 64.7L87.3 58.7L82.3 53.0L78.0 50.0L73.7 48.0L72.3 48.0L71.7 47.3L72.7 46.0L76.7 44.3L81.3 40.7L83.7 37.3L85.7 32.3L86.3 28.3L85.7 20.7L83.7 15.7L80.7 11.7L76.0 8.0L72.0 6.0L71.0 6.0L69.3 5.0L68.0 5.0L65.7 4.0L64.0 4.0L60.7 3.0L57.7 3.0L54.3 2.3L53.0 2.7L52.3 2.3L1.3 2.3L1.0 2.0ZM19.0 55.3L19.3 55.0L53.0 55.0L61.0 56.7L65.7 59.3L69.0 63.3L70.0 66.7L70.0 72.0L69.0 75.0L65.7 79.0L63.0 80.7L61.0 81.0L59.0 82.0L55.0 82.7L54.3 82.3L53.0 83.0L52.7 82.7L51.0 83.0L19.3 83.0L18.7 82.0L19.0 81.3ZM18.7 17.7L19.3 16.7L49.0 16.7L57.0 17.7L62.0 19.7L65.0 22.7L66.0 24.7L66.7 27.7L66.0 32.7L64.0 36.0L60.0 39.0L55.3 40.3L50.0 41.0L19.3 41.0L18.7 40.0L19.0 39.3L19.0 18.3ZM323.7 7.0L315.3 13.0L312.0 16.3L308.0 21.7L304.0 29.3L304.0 30.3L303.0 32.0L303.0 33.3L302.0 35.3L302.0 37.0L301.0 40.0L301.0 43.0L300.3 46.3L300.3 53.3L302.0 64.3L304.3 71.3L305.0 72.0L305.0 73.0L307.0 76.0L307.0 76.7L311.0 82.3L317.0 88.3L321.7 91.7L327.3 94.7L331.3 96.3L338.3 98.3L347.7 99.7L362.0 99.7L374.7 97.7L383.0 94.7L391.7 89.3L397.7 83.3L400.3 79.3L402.7 74.3L402.7 73.3L403.7 71.7L403.7 70.3L404.7 68.0L405.0 65.3L404.3 64.3L385.3 64.3L384.3 65.3L383.0 69.7L380.7 73.7L376.3 78.0L371.0 81.0L370.0 81.0L368.0 82.0L359.3 83.3L347.7 83.0L340.3 81.0L335.7 78.7L331.7 75.7L327.3 71.0L323.7 64.3L323.7 63.0L322.7 61.0L321.7 56.0L321.3 47.3L322.0 41.7L322.7 40.0L322.7 38.3L323.7 36.7L323.7 35.3L326.0 30.7L328.7 27.0L332.0 23.7L336.0 20.7L342.0 18.0L345.7 17.0L350.3 16.3L358.3 16.3L364.0 17.0L369.7 18.7L373.3 20.7L378.0 24.7L382.0 30.7L383.0 34.0L384.0 34.7L389.7 33.7L395.3 33.3L397.7 32.7L403.0 32.3L403.3 31.3L402.7 30.3L402.7 29.0L401.7 27.3L401.7 26.3L400.7 25.0L400.7 24.0L397.7 18.7L394.7 14.7L390.3 10.3L387.7 8.3L380.0 4.0L379.0 4.0L374.0 2.0L372.3 2.0L370.0 1.0L367.7 1.0L365.3 0.3L347.7 0.0L339.7 1.0L329.7 4.0Z"/></symbol></svg>
